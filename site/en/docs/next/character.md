@@ -28,6 +28,22 @@ Select a joint in **Names & Structure**. Save any weight edits first. After each
 
 If a constraint still needs the joint or merging would lose independent animation, the editor explains why and keeps the draft intact. Remove affected constraints or adjust weights before retrying.
 
+**Organize joints with bone collections**
+
+Open a writable GLB in a central tab and choose **Edit Skeleton → Bone Collections** in the model properties. If you only see a sidebar preview, open the model first. End any external motion preview and save or discard pending weight edits. Wait for rigging, file saves and model tree refreshes to finish.
+
+1. Enter a unique **Name**, such as `Skirt`, and click **Create**. The new collection starts empty. To rename it, change the same field and click **Rename**. Click a swatch to set the collection color.
+2. Click a joint in the viewport or use **Previous Joint** and **Next Joint**. Hold `Shift` while clicking a joint or either button to add it to or remove it from the selection. A white ring marks the active joint and cyan rings mark the other selected joints. Click **Add Selected** or **Remove Selected** to change membership in one step. The collection panel only selects joints. Click **Back to Rest Pose** to drag them.
+3. With multiple collections, use **Previous Collection** and **Next Collection** to switch groups while keeping your selection. A joint can belong to several groups. **Select Group** replaces the selection with the group's members. **Delete Collection** leaves the bones, skin and animations intact.
+
+| Control | Effect |
+|---|---|
+| Show | Each group has its own visibility setting. Ungrouped joints are visible by default. A joint in several groups is visible if any of them is visible and takes the color of the first visible group. Hidden joints cannot be picked in the skeleton, animation or weight editing viewports. They still animate and deform the mesh. |
+| Solo | Shows only the bones in this group, even if it was hidden. Enable **Solo** on another group to switch to it. Turn it off on the soloed group to restore each group's visibility setting. |
+| Lock | You can still select visible joints for inspection. A lock on any group a joint belongs to protects its hierarchy, rest pose, constraints and transform keys. Unlock the relevant groups before deleting a clip that contains those transform tracks. To protect vertex weights, use the separate **Lock** button beside the joint in the weights panel. |
+
+Use the top bar or `Ctrl+Z` and `Ctrl+Y` to undo and redo collection edits. Switching groups and selecting joints leave the history unchanged. Press `Ctrl+S` to save the current GLB. Reopening it restores the collections, their members, colors, locks, visibility and solo setting.
+
 **Fix skin weights**
 
 1. Open **Edit skin weights** (编辑蒙皮权重) in the rigged GLB's properties or use **Rig / Edit Weights** (绑骨 / 编辑权重) on a model in the scene tree. In arrow mode, pick a bone. The heat map runs from blue at 0 to red at 1. Pink marks selected vertices. Click the pencil to edit.
@@ -36,6 +52,6 @@ If a constraint still needs the joint or merging would lose independent animatio
 
 **Bind a garment from another GLB.** Align the garment and character in their rest poses first. Select the mesh node in the garment's GLB tree and click **Copy as Garment**. In the character's weight editor, switch to the rest pose, select the body primitive, click the pencil, and choose **Bind copied garment**. The garment is copied into the character and bound to its existing joints. Preview a motion before saving. The garment file stays intact.
 
-**Touch up a selection.** For clothing that already has a skin, select the body primitive and click **Use as source**. Switch to the target primitive in this or another GLB. Adjust the transfer strength and click **Transfer to primitive**, or select the cuff vertices, enable **Selection Only** and click **Transfer to selection**. Locked influences keep their values. Use **Select weak weights** to inspect influences below the cleanup threshold before removing them.
+**Touch up a selection.** For clothing that already has a skin, select the body primitive and click **Use as source**. Switch to the target primitive in this or another GLB. Adjust the transfer strength and click **Transfer to primitive**, or select the cuff vertices, enable **Selection Only** and click **Transfer to selection**. Joints locked in the weights panel keep their original weights. Use **Select weak weights** to inspect influences below the cleanup threshold before removing them.
 
 [↑ Contents](./index.md#feathrise-editor-user-guide)
