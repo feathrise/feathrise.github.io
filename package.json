@@ -1,0 +1,18 @@
+{
+  "name": "feathrise-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sync": "node scripts/同步手册.mjs",
+    "dev": "npm run sync && vitepress dev site",
+    "build": "npm run sync && vitepress build site && node scripts/核对站点.mjs",
+    "preview": "vitepress preview site"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vue": "^3.5.0",
+    "sharp": "^0.34.0",
+    "cheerio": "^1.1.2"
+  }
+}

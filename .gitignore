@@ -1,0 +1,12 @@
+node_modules/
+.cache/
+site/.vitepress/cache/
+site/.vitepress/dist/
+site/.vitepress/.temp/
+site/public/media/
+site/public/*-LICENSE.txt
+site/docs/
+site/en/docs/
+site/api/generated/
+site/en/api/generated/
+*.log
