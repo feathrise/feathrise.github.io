@@ -2,15 +2,15 @@
 <script setup>
 import { computed } from 'vue'
 import { useData, useRouter } from 'vitepress'
-import { current, releases, editor } from '../../../versions.mjs'
+import { editions, editionLabel, editor } from '../../../versions.mjs'
 const {page,lang}=useData()
 const {go}=useRouter()
 const en=computed(()=>lang.value==='en')
 const match=computed(()=>page.value.relativePath.match(/(?:^|\/)docs\/([^/]+)\/(.*)\.md$/))
-const edition=computed(()=>releases.find(r=>r.id===match.value?.[1]))
+const edition=computed(()=>editions.find(r=>r.id===match.value?.[1]))
 function change(event){
   const id=event.target.value
-  const target=releases.find(r=>r.id===id)
+  const target=editions.find(r=>r.id===id)
   const anchors=en.value
     ? {projects:'projects-and-viewport-modes',export:'project-export',config:'resources-and-writable-files'}
     : {projects:'工程与双模式视口',export:'工程导出',config:'资源与可写目录'}
@@ -19,6 +19,7 @@ function change(event){
   const section=edition.value.bilingual ? match.value[2] : Object.keys(anchors).find(k=>anchors[k]===hash)
   let dest=''
   if(target.bilingual && section && section!=='index') dest=section+'.html'
+  if(target.bilingual && edition.value.bilingual) dest+=location.hash
   if(!target.bilingual && anchors[section]) dest='#'+anchors[section]
   if(!target.bilingual && !edition.value.bilingual && ['sdk-来源','sdk-source'].includes(hash)) dest='#'+hash
   go((en.value?'/en':'')+'/docs/'+id+'/'+dest)
@@ -28,9 +29,10 @@ function change(event){
   <div class="edition" v-if="edition">
     <label>{{ en ? 'Manual' : '手册版本' }}
       <select :value="edition.id" @change="change">
-        <option v-for="r in releases" :key="r.id" :value="r.id">{{ r.tag }}</option>
+        <option v-for="r in editions" :key="r.id" :value="r.id">{{ editionLabel(r,en) }}</option>
       </select>
     </label>
-    <a :href="editor+'/releases/tag/'+edition.tag">{{ en ? 'Release notes' : '发行说明' }} ↗</a>
+    <a v-if="edition.tag" :href="editor+'/releases/tag/'+edition.tag">{{ en ? 'Release notes' : '发行说明' }} ↗</a>
+    <a v-else :href="(en?'/en':'')+'/docs/'">{{ en ? 'Unreleased · Browse releases' : '尚未发布 · 查看发行版' }} →</a>
   </div>
 </template>

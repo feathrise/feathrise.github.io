@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { load } from 'cheerio'
-import { releases, chapters, references, installer, checksum } from '../versions.mjs'
+import { editions, chapters, references, installer, checksum } from '../versions.mjs'
 
 const dist = 'site/.vitepress/dist'
 const domain = 'https://feathrise.github.io'
@@ -16,6 +16,16 @@ for (const path of readdirSync(dist, {recursive: true})) {
   const en = file.startsWith('/en/')
   if ($('html').attr('lang') !== (en ? 'en' : 'zh-CN')) errors.add(file + ' 语言标识不符')
   if (file !== '/404.html' && !$('h1').length) errors.add(file + ' 无标题')
+  const manual = file.match(/^\/(?:en\/)?docs\/([^/]+)\/([^/]+)\.html$/)
+  if (manual) {
+    const [, version, name] = manual
+    const chapter = chapters.find(c => c[0] === name)
+    if (!editions.some(r => r.id === version) || (name !== 'index' && !chapter))
+      errors.add(file + ' 手册版本或章节尚未登记')
+    const title = $('.vp-doc h1').text().replace(/\u200b/g,'').trim()
+    if (chapter && title !== chapter[en ? 2 : 1]) errors.add(file + ' 章标题与目录不一致 ' + title)
+    if ($('.edition option').length !== editions.length) errors.add(file + ' 缺少版本选项')
+  }
   if (file.endsWith('/download/index.html') && (!$('a[href$="' + installer + '"]').length ||
     !$('.vp-doc').text().includes(checksum))) errors.add(file + ' 下载信息不完整')
   const headings = $('[id]').map((_,el)=>$(el).attr('id')).get()
@@ -35,7 +45,7 @@ for (const file of ids.keys()) {
   const twin = file.startsWith('/en/') ? file.slice(3) : '/en' + file
   if (!ids.has(twin)) errors.add('缺少对应语言页面 ' + twin)
 }
-for (const release of releases) {
+for (const release of editions) {
   const root = '/docs/' + release.id + '/'
   for (const chapter of ['index', ...(release.bilingual ? chapters.map(c=>c[0]) : [])]) {
     if (!ids.has(root + chapter + '.html')) errors.add('缺少手册 ' + root + chapter)

@@ -1,4 +1,4 @@
-// 所有对外链接和文档内容均锁定到已发布的标签与提交。顺序从新到旧。
+// 发行表只收录已发布的版本。开发手册独立维护，下载、SDK 和默认入口始终跟随最新发行版。
 export const github = 'https://github.com/feathrise'
 export const editor = github + '/feathrise'
 export const releases = [
@@ -9,11 +9,14 @@ export const releases = [
   { id: '0.1-preview-1', tag: '0.1.0-preview.1', sha: '6297e46906c4bf139c07b26888bf81fee8a1af91' },
 ]
 export const current = releases[0]
+export const development = { id: 'next', bilingual: true }
+export const editions = [current, development, ...releases.slice(1)]
+export const editionLabel = (edition, en) => edition.tag ?? (en ? 'Development' : '开发版')
 export const sdk = { tag: '0.4.0', sha: 'b831cc3e1aae2ab135c68133fffba5f38199e383' }
 export const installer = 'feathrise-v' + current.tag + '-windows-x86_64.exe'
 export const checksum = 'b2a234b873c74149d330570666c5d7f53ed65ae08832275d909833da5612196d'
 
-// 章节使用跨语言一致的路径。新增或重排章节时必须核对两份手册，避免已有链接错位。
+// 中英文和分章版本共用页面名。已发布的路径与文档快照一起保留。
 export const chapters = [
   ['projects','工程与双模式视口','Projects and Viewport Modes'],
   ['files','文件、资产和文档','Files, Assets, and Documents'],

@@ -1,37 +1,46 @@
 // 共用站点结构，语言切换时保持相同页面和发行版本。
+import { configureSections } from './双语小节.mjs'
 import { defineConfig } from 'vitepress'
-import { chapters, current, editor, github, references, releases, slugify } from '../../versions.mjs'
+import { chapters, current, editor, github, references, editions, editionLabel, slugify } from '../../versions.mjs'
 
 function theme(en) {
   const root = en ? '/en' : ''
   const doc = root + '/docs/' + current.id + '/'
   const tr = (cn, us) => en ? us : cn
-  const group = (text, from, end) => ({
-    text, items: chapters.slice(from, end).map(([slug, cn, us]) => ({text:tr(cn, us), link:doc+slug+'.html'}))
-  })
-  const editions = releases.map(r => ({text:r.tag,link:root+'/docs/'+r.id+'/'}))
+  const versions = editions.map(r => ({text:editionLabel(r,en),link:root+'/docs/'+r.id+'/'}))
   const links = {
     manual: {text:tr('使用手册','Manual'),link:doc,activeMatch:'^'+root+'/docs/'},
     tutorials: {text:tr('实战教程','Tutorials'),link:root+'/tutorials/'},
     sdk: {text:'SDK',link:root+'/api/'},
     download: {text:tr('下载','Download'),link:root+'/download/'}
   }
-  const side = [
-    {text:tr('从这里开始','Get started'), items:[{text:tr('手册目录','Contents'),link:doc},links.tutorials,{text:tr('所有版本','All versions'),link:root+'/docs/'}]},
-    group(tr('工程与场景','Projects & scenes'),0,6),
-    group(tr('模型与动画','Models & animation'),6,10),
-    group(tr('交互与演出','Gameplay & cinematics'),10,14),
-    group(tr('交付与参考','Export & reference'),14,17)
-  ]
+  // 不同版本共享导航结构，每一章均留在当前语言和版本内。
+  function manualSidebar(base) {
+    const group = (text, from, end) => ({
+      text, items: chapters.slice(from, end).map(([slug, cn, us]) => ({text:tr(cn, us), link:base+slug+'.html'}))
+    })
+    return [
+      {text:tr('从这里开始','Get started'), items:[{text:tr('手册目录','Contents'),link:base},links.tutorials,{text:tr('所有版本','All versions'),link:root+'/docs/'}]},
+      group(tr('工程与场景','Projects & scenes'),0,6),
+      group(tr('模型与动画','Models & animation'),6,10),
+      group(tr('交互与演出','Gameplay & cinematics'),10,14),
+      group(tr('交付与参考','Export & reference'),14)
+    ]
+  }
+  const sidebars = {}
+  for (const r of editions.filter(r=>r.bilingual)) {
+    const base = root+'/docs/'+r.id+'/'
+    sidebars[base] = manualSidebar(base)
+  }
   return {
     nav:[{text:tr('首页','Home'),link:root+'/',activeMatch:'^'+root+'/$'},...Object.values(links)],
     sidebar:{
-      [root+'/docs/']:[{text:tr('各版本手册','Editions'), items:editions}],
-      [doc]:side,
+      [root+'/docs/']:[{text:tr('各版本手册','Editions'), items:versions}],
+      ...sidebars,
       [root+'/tutorials/']:[{ text:tr('第一个交互场景','Your first interactive scene'), items:[
         {text:tr('制作一座升降台','Build a working lift'), link:root+'/tutorials/'},
         {text:tr('制作第一段演出','Direct a cinematic'), link:root+'/tutorials/cinematic.html'}
-      ]},...side.slice(1)],
+      ]},...sidebars[doc].slice(1)],
       [root+'/api/']:[{text:'Feathrise SDK',items:[
         {text:tr('接入指南','Overview'),link:root+'/api/'},
         ...references.map(([id,cn,us])=>({text:tr(cn,us),link:root+'/api/generated/'+id+'.html'}))
@@ -51,6 +60,11 @@ function theme(en) {
 const tokenize = text => (text.match(/[\u3400-\u9fff]+|[\p{L}\p{N}_]+/gu) ?? []).flatMap(word =>
   /^[\u3400-\u9fff]/.test(word) && word.length > 1
     ? Array.from({length:word.length-1},(_,i)=>word.slice(i,i+2)) : [word])
+// 搜索函数在浏览器执行。开发版使用自己的章节，其他入口默认面向公开发行版。
+const filterEdition = ({ id }) => {
+  const manual = String(id).match(/\/docs\/([^/]+)\//)
+  return !manual || (manual[1] === 'next') === location.pathname.includes('/docs/next/')
+}
 export default defineConfig({
   title:'Feathrise',description:'羽立 · 基于 Bevy 的开源 3D 编辑器',
   base:'/',appearance:{initialValue:'dark'},lastUpdated:false,
@@ -64,10 +78,10 @@ export default defineConfig({
     root:{label:'简体中文',lang:'zh-CN',themeConfig:theme(false)},
     en:{label:'English',lang:'en',description:'An open-source 3D editor built on Bevy',themeConfig:theme(true)}
   },
-  markdown:{anchor:{slugify}},
+  markdown:{anchor:{slugify},config:configureSections},
   themeConfig:{
     logo:'/feathrise.png',socialLinks:[{icon:'github',link:editor}],
-    search:{provider:'local',options:{miniSearch:{options:{tokenize},searchOptions:{fuzzy:false,prefix:true}},
+    search:{provider:'local',options:{miniSearch:{options:{tokenize},searchOptions:{fuzzy:false,prefix:true,filter:filterEdition}},
       locales:{root:{translations:{
         button:{buttonText:'搜索文档',buttonAriaLabel:'搜索文档'},
         modal:{displayDetails:'显示详情',resetButtonTitle:'清空',backButtonTitle:'返回',

@@ -3,10 +3,9 @@ node_modules/
 site/.vitepress/cache/
 site/.vitepress/dist/
 site/.vitepress/.temp/
-site/public/media/
 site/public/*-LICENSE.txt
-site/docs/
-site/en/docs/
+site/docs/index.md
+site/en/docs/index.md
 site/api/generated/
 site/en/api/generated/
 *.log

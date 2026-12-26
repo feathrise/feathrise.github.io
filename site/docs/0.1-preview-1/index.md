@@ -1,0 +1,86 @@
+---
+search: false
+---
+# Feathrise 0.1.0-preview.1
+
+::: warning 历史版本
+这是该版发布时的中文手册。界面、依赖与操作可能与[当前版本](/docs/0.4/)不同。
+:::
+
+## 工程与双模式视口
+
+开始页提供新建、打开和最近工程。打开接受工程目录或 `editor-project.json`；默认工程目录初始为 `~/feathrise`，修改设置不会搬移已有工程。
+
+新建工程没有示例地图、角色、装备、技能或界面。初始视角可选斜向或俯视，模板提供自由相机；工程自行接入其他控制器与内容。
+
+- **编辑器3D**：作者使用编辑器自己的 World；点击“启动”，独立运行已保存的工程。
+- **工程3D**：显示工程常驻运行视口，采用完整作者草稿后，通过“预览／返回”在同一 World 中交接编辑和运行。
+
+编辑器保存作者文档、撤销历史与显式保存责任。预览时收起编辑界面，返回后恢复编辑现场；运行实例崩溃后重新启动并采用当前完整草稿。打开、保存与运行不会自动改写既有工程的依赖、入口源码或控制器。
+
+自定义运行系统需加入 SDK 的 `ProjectGameplay` 集合或使用 `project_simulation_active` 条件，跟随编辑／运行暂停与恢复。草稿同步和常驻方式要求工程 SDK 支持相应通信合同。
+
+工程3D启动编译期间，“预览”显示为“停止编译”；点击它或“编辑器3D”会请求取消。确认后台任务退出后恢复作者编辑，保留草稿；明确重选工程3D才重新编译。
+
+## SDK 来源
+
+新建工程读取源码根或 EXE 旁的 `sdk-source.toml`，默认配置如下，无需检出 SDK 或补丁源码：
+
+```toml
+format = 1
+[source]
+kind = "registry"
+version = "0.1.0"
+git = "https://github.com/hwyrq/feathrise_patches.git"
+rev = "3c251d3530980b66e49b4748769db36ae9c6bd5a"
+```
+
+这会生成 `feathrise_runtime = { version = "=0.1.0", ... }`，并从独立补丁仓的同一个 Git 提交取得配套八项补丁。首次获取依赖需要联网；已有缓存可由 Cargo 复用。
+
+需要让新工程参与本地 SDK 联调时，显式改为以下配置：
+
+```toml
+format = 1
+[source]
+kind = "path"
+path = "../feathrise_runtime"
+patch_path = "../feathrise_patches"
+```
+
+本地相对路径以配置文件所在目录为准，生成工程记录实际绝对路径，因此只适合相应开发环境。选用 `kind = "git"` 时，`git`、`rev` 指定 SDK 源码，`patch_git`、`patch_rev` 指定补丁仓。
+
+新建时保留种子锁的兼容版本，再执行 `cargo fetch`；显式 path 来源使用离线缓存，Git／registry 来源允许联网。缺少外置配置时使用编译时内嵌的默认配方，不探测同级 SDK；不可读或损坏配置仍明确报错。来源配置只影响以后新建的工程，已有工程继续按自身 Cargo 清单和锁文件运行。
+
+## 工程导出
+
+Windows 下通过“工程 → 导出工程…”生成独立运行文件夹，默认目录为当前工程的 `output/`，也可另选目录。导出沿用当前 Debug／Release 配置，复制已保存的构建结果、场景及登记资产；未保存草稿继续留在编辑器。
+
+完成后可将整个文件夹搬移运行。标准 Windows MSVC 导出静态链接 C 运行库，并核对程序和随包 DLL 的普通及延迟导入。目标机器免装 VC Redist，需有适用的图形驱动。显式启用 DLSS 或 FSR 帧生成的构建沿用各自的原生运行库要求。工程需要 v2 描述清单和 `saved-world v1` 入口。取消或链接检查失败时保留原有效包。
+
+## 可选 Blender 地形同步
+
+保存地形 GLB 默认不调用 Blender，也不生成或改写同名 `.blend`。需要同步时，将 `FEATHRISE_BLENDER_TOOLS_DIR` 设为含 `从GLB生成同名Blend.py`、`Blender保存时自动导出GLB.py` 两份脚本的绝对目录；配置方法见[开发说明](https://github.com/feathrise/feathrise/blob/6297e46906c4bf139c07b26888bf81fee8a1af91/docs/%E5%BC%80%E5%8F%91%E4%B8%8E%E9%AA%8C%E6%94%B6.md#%E5%8F%AF%E9%80%89-blender-%E5%9C%B0%E5%BD%A2%E5%90%8C%E6%AD%A5)。
+
+未配置、目录不是可用绝对目录、缺少任一非空普通脚本或找不到本机 Blender 时，只保存地形 GLB，已有 `.blend` 保持原样。只有完整工具链可用时才执行同步；实际调用、导入、保存失败或超时仍按原保存事务失败和回滚规则处理，不会静默降级为成功。脚本不会自动下载，也不会从其他目录补取。
+
+## 资源与可写目录
+
+工具图标、空工程模板、种子锁和链接代理源码编译内嵌；中文字体由 SDK 的 `default_font` 提供，工程可显式指定自己的字体。品牌图片与 Windows 图标仅在构建时显式提供品牌目录后内嵌。普通构建不包含上述两份 Python 脚本，地形 GLB 保存不依赖它们。
+
+移动后的程序在窗口创建前校验并释放资源到 `%LOCALAPPDATA%/Feathrise/resources/<摘要>/`；资源缓存不含 SDK 来源配置或用户工程。`FEATHRISE_EDITOR_ROOT` 可显式指定外置资源根，仍需通过完整校验。
+
+编辑器自身编译使用自身的 `target/`。从编辑器打开、启动或预览工程时，工程构建默认使用该工程根目录的 `target/`，热更新与导出沿用同一个目录；不同工程各自保存编译产物。需要自选缓存时，显式 `--target-dir` 优先于 `CARGO_TARGET_DIR`，覆盖在启动时固定为绝对路径。已有缓存原位保留，工程保存、租约和事务文件仍留在工程内。
+
+个人配置与全局插件统一放在当前用户主目录的 `.feathrise/`：
+
+```text
+~/.feathrise/editor.json         默认工程目录和最近工程
+~/.feathrise/editor.author.json  作者界面偏好
+~/.feathrise/plugins/            全局作者插件
+```
+
+Windows 的 `~` 对应当前用户目录，例如 `C:\Users\<用户名>`。新配置不存在时，会从旧 `%APPDATA%/Feathrise/` 复制相应文件；原先使用 `~/.config/feathrise/` 的配置也保留迁移兼容。新文件存在时以新位置为准，旧文件保留为备份。主窗口与作者配置分别迁移，坏配置明确报错并保持只读，不用空默认值覆盖旧记录。
+
+显式指定 `FEATHRISE_PREFERENCES_FILE` 时使用该文件，作者偏好跟随其同名 `.author.json`；这种自定义或验收配置不读取旧用户目录。默认工程存放目录仍由设置控制，初始为 `~/feathrise`。
+
+内嵌资源不取消运行库要求：开发程序可能依赖 Bevy/Rust 动态库，Windows 需要相应 MSVC 运行库；所选 FSR／DLSS 特性也可能需要自己的运行组件。

@@ -1,0 +1,63 @@
+# Model Animation and State Machines
+
+## Preview, Import, and Save Clips
+
+- **Inspect a clip** — Expand **GLB Tree**. Click a clip for details or double-click it for a read-only timeline. An animation-only file displays its skeleton. To try a motion on another character, click **Choose Animation** in a skinned model's properties. Expand the source GLB, select a clip, and confirm. Check shoulders, elbows, knees, and feet. **Previewing leaves the clip in its original file.** If you click **Edit Clip** here, saving writes to the animation source shown on the timeline.
+- **Bring clips into another model** — Use `Ctrl` or `Shift` to select source clips. Click **Copy Clips** (复制动作), switch to the target GLB, and click **Paste Clips**, or drag the clips onto the open target tab. Direct matching requires the same names, hierarchy, and rest transforms. For humanoids with different bone lengths, check the preview and choose **Paste Retargeted** (按预览适配粘贴) to transfer in-place rotations. Save the target GLB after review.
+- **Save a combination** — Select objects, skeletons, animations, materials, textures, images, or cameras in one file. Choose **Save Selection As…** (所选另存为…) and enter a relative `.glb` path under the project asset root. Objects include the meshes, skins, and textures they use. Selecting only clips includes the required node hierarchy. The copy includes applied animation drafts. The original tab remains editable.
+
+## Edit Keyframes and Curves
+
+1. Choose **Edit Clip** (编辑动画) on a clip in the same file. Expand a node and select a bone or channel. Press `G` to move, `R` to rotate, or `S` to scale a bone. To swing the forearm and hand together, select the elbow joint. With **Auto Key** on, confirming a transform creates a key. With it off, use **Insert Pose** or **Restore Pose**.
+2. Scrub the ruler. Click a diamond to select a key, `Ctrl`-click to toggle, or drag a box on empty track space. Drag selected diamonds to retime them together. Press `Ctrl+C`, move the playhead, and press `Ctrl+V`. You can paste into other clips in the same source file if they have the matching channels. Choose a free frame if a destination channel has a conflicting key.
+3. Use `Ctrl` plus the wheel to zoom, middle-drag or use `Shift` plus the wheel to pan, and press `Home` to fit the clip. Enter a current frame to jump or an end frame to adjust the range. The 30/60 FPS setting changes frame numbering and stepping. The 0.5/1/2× speeds affect playback. To trim or scale duration, open **Manage Clips** (动作管理). You can also rename, duplicate, reload, or delete clips there.
+4. Select a position or scale channel, open **Curve** (曲线), and choose X, Y, or Z. Use step interpolation for sudden changes and linear interpolation for constant speed. With cubic interpolation, drag the incoming and outgoing tangent handles to adjust acceleration. Preview and save the GLB.
+
+## Refine Motion with Skeleton Tools
+
+Open **Edit Clip → Bone Tools** (骨架工具) in a writable model clip. To adjust an external motion to the target model's bone lengths, paste the clip into the target GLB and open the imported clip. A placement track in a scene controls the object as a whole.
+
+| Goal | Steps |
+| --- | --- |
+| Reach a handle | Select the wrist, enable **Two-bone IK** (末端 IK), and drag the move gizmo. The two preceding bones rotate at their existing lengths. The arm extends only as far as it can reach. |
+| Fix foot sliding | Select the foot. Mark the contact frame with **Start Foot Lock** (锁脚起点), then select the last grounded frame and click **Lock to Frame** (锁到此帧). The range gets rotation keys and can be undone in one step. |
+| Constrain an elbow or knee | Under **Rotation Limit** (旋转限制), choose a local axis and minimum and maximum angles. Existing curves stay intact. Use **Key Limited Pose** (限制插帧) to write the current frame. Check reach and joint limits if foot locking fails. |
+| Reuse a pose | **Key Mirrored Pose** flips the current pose and inserts keys. Use **Pose Library → Save New Pose** to save a named pose in the project's `.feathrise/poses.json`. On a compatible skeleton, move to the target frame and click **Apply and Key**. For temporary reuse, choose **Copy Pose** followed by **Paste as Keys**. |
+| Check continuity | **Motion Path** (运动轨迹) traces the selected joint. **Onion Skin** (洋葱皮) overlays the previous skeleton in blue and the next in orange-red. Adjust the interval with **Frame Step**. Both use the keyed motion. |
+
+## Drive Bones with Controls and Bake a Clip
+
+To keep a wrist on a handle, open the character GLB in its own tab, edit one of its original clips, pause playback, and open **Bone Tools → Rig & Constraints**. Scene placement tracks, external motion previews, and baked clips do not allow constraint edits.
+
+1. Select the wrist and click **Set Driven Bone**. Enter a control name such as `Hand_L`, then click **Create Control**. An orange square appears at the current wrist position. With the new control selected, click **Set Target**.
+2. Cycle the type button to **Two-Bone IK** and click **Add Constraint**. Enable auto-keying and move the control at different frames. The shoulder and elbow rotate toward the target while keeping the bone lengths. To guide the bend, create another control, move it outward from the elbow, select it, click **Set Pole**, then **Apply Changes**.
+3. Review existing settings with **Previous Constraint** and **Next Constraint**. **Influence** of 1 applies the full constraint. Zero influence or disabling IK restores the original keyed motion. Click **Apply Changes** to update the current constraint or **Revert Settings** to discard unapplied edits. A target that depends on the driven bone creates a cycle and is rejected.
+4. Play the source clip. Click **Bake to New Clip**, wait for the new clip, and save the GLB. Press `Esc` to cancel a pending bake. The source and controls remain editable. The new clip uses standard keyframes and skips further solving. Select the baked clip for playback in a game or another viewer.
+
+| Goal | Constraint and settings |
+|---|---|
+| Make a prop follow a hand with its rest offset | Use **Child Of**. For direct alignment, use **Copy Transforms** and select position, rotation, and scale individually. |
+| Point a head or a weapon at a target | Use **Aim**. Choose the correct local axis and move the target away from the joint center. |
+| Pull a tail toward a target | Use **Chain IK**. Count segments upward from the tip. Intermediate bones require positive uniform scale. |
+| Spread a forearm twist | Use **Distribute Twist**. Choose the local axis and chain length. The selected joint and its ancestors share the target's twist. |
+| Let a pendant lag behind a moving target | Use **Spring**. Tune stiffness and damping during continuous forward playback. Seeking resets the motion. This position constraint has no collision response. |
+
+Controls and constraints belong to the model and affect its unbaked clips. Each clip records its own control keys. Check which chains are driven before editing the skeleton.
+
+## Animate Morph Targets and Materials
+
+For a smile, select the mouth mesh's triangle primitive under `Scene0` in a complete GLB. In the **Inspector**, choose **New Shape Key** (新建形态键). The model returns to its rest pose. Select vertices, edges, or faces at the corners of the mouth within one primitive. Enter a local XYZ offset and click **Apply Shape Key**. Save the source GLB and wait for it to reload. Edit a clip in that model, select the node, and click **Add Shape Key Track**. One channel stores all the shape key weights for that node. Use the previous and next buttons to pick a target and vary its weight over time.
+
+To brighten a surface or reduce its gloss, select a mesh node and key **Material Color** or **Material Roughness** at different frames. When automatic keying is off, insert a key before adjusting its value.
+
+## Switch Between Idle and Walk
+
+1. In **Files**, right-click an asset folder and choose **New → Animation state machine** (动画状态机). The new `.animation_controller.json` file starts with no states or rules. Under **Inspector → Live preview**, click **Choose model** and pick a rigged character.
+2. Create an Idle state. Click **Choose animation**, expand the GLB, and choose the idle clip. Enable **Loop** and **Initial state**. Confirm, then create a looping Walk state. Clicking a name selects the state. Click the triangle on its row to play it.
+3. Select Idle. Under **Transitions** (切换规则), click **New**. Leave conditions empty, choose **Linear crossfade**, enter 0.2 seconds, and click **OK**. **On the right of the new rule, click Choose targets, select Walk, and confirm.** Play Idle, then click Play on Walk. Watch the source, destination, and transition percentage on the right. Add a reverse rule for a fade back. Without a direct rule the switch is immediate.
+4. For conditional transitions, click **Add condition**, choose a state, and set a threshold, or enable **Wait for current animation to end**. All conditions on one rule must pass. Rules higher in the list are checked first. Set values or triggers under **Preview inputs** (预览输入) and use **Step** to inspect pending requests. The project supplies activity values and requests during play. Preview inputs are temporary.
+5. Save the controller. In the scene, select a complete GLB placement. Under **Inspector → Animation Controller**, enter a path relative to the asset root, or select the controller in **Files** and click **Use Selected File**. Click **Apply Binding**, then save the scene. Use **Open State Graph** (打开状态图) to edit it again. Clear the path and apply to unbind.
+
+**Wave while walking.** Create a Wave state. `Ctrl`-click or `Shift`-click the Walk and Wave names, click **Create mixing rule** (新建混合规则), and name the rule. Assign Walk to the lower body and Wave to the upper body, or specify bones and their descendants. Weighted blending normalizes contributions per bone. Additive blending works with motions authored as deltas. Confirm and play Walk, then `Ctrl`-click Play on Wave to run both. Check the active rules on the right and move them up or down to adjust priority.
+
+[↑ Contents](./index.md#feathrise-editor-user-guide)
