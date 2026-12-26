@@ -44,9 +44,14 @@ Use folders in **Scenes** to organize scenes. Before deleting a scene, resolve d
 
 ## Add a GLB to the Scene Tree
 
-Right-click empty space or a top-level folder in **Scene Tree**, then click **Choose Existing GLB**. Select a model in the project and confirm. The new instance appears at that level of the tree. Select the instance and use the **Inspector** to adjust its position, rotation, and scale.
+Right-click empty space or a top-level folder in **Scene Tree**, then click **Choose Existing GLB**. Select a model in the project and confirm. The editor adds the entire first scene in the file (`Scene0`) at that level of the tree. Select the instance and use the **Inspector** to adjust its position, rotation, and scale.
 
-To reference an entire scene, select it in **Scenes** on the left and click **Add as Subscene** in the **Inspector**.
+To reference another project scene, select it in **Scenes** on the left and click **Add as Subscene** in the **Inspector**.
+
+**Use a single static primitive.** Suppose a GLB contains a gatehouse and a wall, and you want a [building preset](./buildings.md#make-a-reusable-building) for just the gatehouse. Open the model, turn off **Compact View** in **GLB Tree**, expand the mesh, and select the gatehouse primitive. Selecting the row only shows its properties. Click **Preview Selected** (预览所选) in the **Inspector**. The editor checks the mesh and loads its original material. Once the preview shows the gatehouse alone, open **Buildings → Single Building** and click **New From Selected Model**.
+
+- While the primitive is loading or if its preview fails, you cannot place it or create a preset from it. The editor will not substitute the full scene. If you switch files, the source model reloads, or the preview becomes invalid, select and preview the primitive again in the current file.
+- A skinned primitive needs its skeleton, so you cannot place it on its own. Select the `Scene0` row in **GLB Tree** and click **Preview Selected** to return to the full scene before placing the model.
 
 Select an object node with a mesh in the tree to edit its transform. Select the mesh data row below it to inspect the primitive count and source path. Right-click the main scene or a complete external GLB root and choose **New** to add a cube at the GLB's local origin or a plane at the scene center. Objects created inside an external GLB are saved with the source model.
 
