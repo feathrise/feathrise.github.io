@@ -11,6 +11,17 @@ In **Files**, filter by name or type. Switch between list and thumbnail views in
 | Create and organize | Right-click empty space in the destination folder and choose **New**. Drag between windows to move files. Hold `Ctrl` to copy the saved version. If names collide, check the options to keep both, skip, or stop. On Windows, deleting from the file browser asks for confirmation and uses the Recycle Bin. |
 | Use external tools | Right-click to copy a relative or absolute path, reveal the file, or open an installed code editor. You can also [edit a model in Blender](./modeling.md#edit-a-mesh-in-blender). |
 
+## Check Model Statistics
+
+Click a GLB or glTF file to see its properties on the right. In a GLB tab, select the file root and expand **File Information**. The figures cover the whole saved file, including other scenes and unattached resources. Unsaved edits are excluded. After replacing a file externally, click **Refresh** in the sidebar or press `F5` in the file window, then click the file again.
+
+- **Look for mesh reuse.** **By definition** counts each primitive in each mesh once. **By node** counts it once for each node using the mesh. If two nodes share a mesh with 2 primitives and 3 triangles, the node totals are 4 primitives and 6 triangles. A node shared across scenes counts once. Start with the mesh that contributes the most triangles across nodes.
+- **Check vertices and indices.** Several primitives can share one set of positions. The distinct `POSITION` accessor count includes those vertices once. Topology estimates use the index count for indexed primitives and the vertex count otherwise. Triangles, line segments, and points are counted separately. Degenerate faces are included.
+- **Check shared resources.** Material references come from the primary material on each primitive. Texture references come from material slots. Image references include primary and fallback sources. Each table includes unattached definitions. **Reused** counts items referenced at least twice.
+- **Check skinning and animation.** **Skins** counts skin definitions. **Skinned nodes** counts nodes that reference a skin. A joint shared by multiple skins counts once. Animation-only files also show the number of clips and channels.
+
+File size covers the selected file alone. External images and buffers are separate. These figures cannot predict GPU memory use, frame rate, or GPU time. If a reference cannot be read, check the indicated entry and refresh.
+
 ## Find References and Repair Missing Assets
 
 1. **Check uses before moving.** Right-click one asset and choose **View References** (查看引用). The central **Asset References** tab lists files that refer to it directly. Click a text result to jump to it. The query finds direct paths in scene placements, animation controllers, configuration files, and project Rust sources. Check dynamically constructed paths and internal model dependencies separately before deleting an asset.
