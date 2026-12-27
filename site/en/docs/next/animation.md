@@ -76,11 +76,20 @@ To keep a wrist on a handle, open the character GLB in its own tab, edit one of 
 | Point a head or a weapon at a target | Use **Aim**. Choose the correct local axis and move the target away from the joint center. |
 | Pull a tail toward a target | Use **Chain IK**. Count segments upward from the tip. Intermediate bones require positive uniform scale. |
 | Spread a forearm twist | Use **Distribute Twist**. Choose the local axis and chain length. The selected joint and its ancestors share the target's twist. |
-| Let a pendant lag behind a moving target | Use **Spring**. Tune stiffness and damping during continuous forward playback. Seeking resets the motion. This position constraint has no collision response. |
+| Let a pendant lag behind a moving target | Use **Spring**. Increase stiffness for a faster response or damping to reduce oscillation. Use **Body Collisions** to keep the driven point outside the body. |
 
 Controls and constraints belong to the model and affect its unbaked clips. Each clip records its own control keys. Check which chains are driven before editing the skeleton.
 
 When an animation controller plays an unbaked clip on this model, it solves the model’s constraints in real time. During a blend, any baked clip with a nonzero weight temporarily disables the entire set of model constraints. This keeps the wrist or head from moving twice. To check live tracking, wait until all baked clips reach zero weight. Enabled constraints are checked for circular dependencies even at zero weight.
+
+### Set Up Body Collisions for Hair, Capes, Hems, and Sword Tassels
+
+1. Select a bone on the accessory, click **Set Driven Bone**, and assign a separate target. Choose **Spring** and click **Add Constraint**. For a long accessory, assign separate targets to the upper segment and tip. Keep targets and collider endpoints outside the driven chain to avoid circular dependencies.
+2. In **Body Collisions**, select the head or hand bone, click **Set Center or Start**, enter a positive **Radius** in model units, and click **Add Collider**. For the torso, set the chest as the start, select the hips, click **Set Capsule End**, then add the collider. **Make Sphere** removes the endpoint.
+3. All springs share these colliders. Use **Apply Changes** to update an existing entry or **Delete Collider** to remove it. An asterisk on the panel switch indicates a pending edit on the other panel. Add, apply, or revert that edit first. Click **Back to Constraints** to adjust the springs.
+4. Play a turn and a sudden stop to check clearance. Pausing preserves momentum. Seeking realigns the springs. To compare the original motion, set the spring influence to zero and apply. Use the editor’s undo and redo controls to review changes. Save and reopen the GLB to continue editing.
+
+Collision checks apply to the driven points. Fabric between bones can still pass through the body. These settings leave the character’s gameplay collision shape unchanged.
 
 ## Animate Morph Targets and Materials
 
