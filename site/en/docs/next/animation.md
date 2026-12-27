@@ -87,4 +87,10 @@ To brighten a surface or reduce its gloss, select a mesh node and key **Material
 
 **Blend walking and running by speed.** Select the two full-body states, create a mixing rule, and choose **1D blend space**. Enter `speed` as the float parameter and set the thresholds to 2 and 6. Confirm, click **Play members**, and set the preview speed to 3. Walk should contribute 75% and Run 25%. In game, send the actual speed with `ControllerInputs::set_float("speed", value)`.
 
+**Turn while walking or running.** Select the directional walk and run states, create a mixing rule, and choose **2D blend space**. Use `speed` for **Speed parameter ID** and `heading` for **Direction parameter ID**. Set walks to speed 2 and runs to 6. At each speed, start at 0° facing forward and add a motion every 45° to the right through 315°. Use either −180° or 180° at a given speed. You can add one idle at speed 0.
+
+Click **Play members** and set **Preview inputs** to speed 3 and direction −22.5°. With full-body clips, the forward and forward-left walks should contribute 37.5% each and the two runs 12.5% each. Changing the heading to 337.5° should give the same weights. In game, call `ControllerInputs::set_float` for speed and for the angle relative to the character’s facing direction.
+
+**Align foot contacts.** Enter a **Sync group** such as `gait` in a 1D or 2D blend space. For at least one looping clip, set **Left foot contact** and **Right foot contact** to the contact times divided by the clip duration. For a two-second clip with contacts at 0.2 and 1.2 seconds, enter 0.1 and 0.6. Use distinct values from 0 up to but excluding 1. Leave both fields blank for independent motions such as idle. Play the members and check that **Left support** and **Right support** alternate with the steps.
+
 [↑ Contents](./index.md#feathrise-editor-user-guide)
