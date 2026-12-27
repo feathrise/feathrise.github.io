@@ -93,4 +93,15 @@ Click **Play members** and set **Preview inputs** to speed 3 and direction −22
 
 **Align foot contacts.** Enter a **Sync group** such as `gait` in a 1D or 2D blend space. For at least one looping clip, set **Left foot contact** and **Right foot contact** to the contact times divided by the clip duration. For a two-second clip with contacts at 0.2 and 1.2 seconds, enter 0.1 and 0.6. Use distinct values from 0 up to but excluding 1. Leave both fields blank for independent motions such as idle. Play the members and check that **Left support** and **Right support** alternate with the steps.
 
+**Combine movement, a sword swing, and breathing in a blend graph**
+
+1. Select the Move, Slash, and Breath states and create a mixing rule. Choose **Fixed weights**. Assign Move to the lower body and both Slash and Breath to the upper body. Use a breathing clip authored as a delta. Set all three weights to 100%.
+2. Click **New graph** and enter `Body` under **Shared graph name**. Click Move, Slash, and **Blend** to add nodes. Drag from the right port of each card to a left input. Connect Move to A and Slash to B, then connect Blend to Output. Each clip plays at full strength in its own region because the masks do not overlap.
+3. Create another graph, name it `Sword walk with breathing`, and click **Use as output**. Add **Graph Body**, Breath, and **Add**. Connect the subgraph to A, Breath to B, and Add to Output. Select Add and set **B additive weight** to `0.25`.
+4. Confirm the edit and click **Play members**. Check that the legs move, the upper body swings the sword, and breathing plays at quarter strength. Undo restores the whole edit in one step. Save and reopen the controller. The **Output** prefix marks the graph bound to the rule.
+
+Drag cards to move them or drag the background to pan. **Reset view** returns to the origin. Connecting to an occupied input replaces its wire. To remove a wire, select the receiving node and disconnect the input. If the editor reports a cycle, follow the graph names and the numbers in the top right of the cards. A red loop marks a node connected to itself. Reconnect the wire or remove a circular subgraph reference, then confirm again.
+
+Several rules can share a graph. The states used by the output graph and its subgraphs must match the rule’s members. Changes to a shared graph affect every rule using it. **Unbind** keeps the graph and restores the rule’s original mixing behavior. Before deleting a graph, remove all bindings and references from other graphs.
+
 [↑ Contents](./index.md#feathrise-editor-user-guide)
