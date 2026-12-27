@@ -21,6 +21,17 @@ Suppose a character dashes forward and turns. You can transfer the movement and 
 
 At least one joint from the root through the hips must have translation or rotation keys. Insert or restore any temporary pose and confirm or cancel any scale fix preview before starting. Press `Esc` to cancel processing. If either file changes, review the changes and preview again.
 
+## Compare Foot Contacts and Two-Handed Sword Grips
+
+When you transfer a clip to a character with longer legs or shorter arms, check how far the feet slide and whether the palms reach the grips.
+
+1. Select one clip in the source GLB tree and choose **Copy Animation** (复制动作). Keep the source tab open. For a sword, also open the weapon GLB, select `Socket_Grip` in its first scene, and choose **Set Held Weapon** (指定持握武器). Keep that tab open too.
+2. Open the target character and check **Skeleton Mapping** (骨架映射). Choose **Compare Walk and Run Contacts** (走跑接触对照) or **Compare Two-Handed Sword Grips** (双手剑对照). An upper-body sword clip can have a stationary root. If the weapon has no `Socket_OffHand`, the off hand keeps its original motion.
+3. The blue skeleton on the left shows the source. If either character moves out of view, choose **Frame All** (查看全图) to fit both poses in the viewport. Scrub the timeline and switch between **Before** (修正前) and **After** (修正后) without changing the camera angle. The status bar shows peak foot slip during support and peak palm-to-grip distances in centimeters. If a joint reaches its limit or a target is too far away, choose **Locate Unreachable** (定位不可达) to visit each time marked in red.
+4. Choose **Bake as New Clip** (烘焙为新动作) to append the selected version, then save the target GLB. The original clip stays intact and the copy includes its events. To undo or redo, choose **Edit Animation** (编辑动画) first. Choose **Close Preview** (关闭试播) to leave without adding a clip.
+
+Press `Esc` to cancel processing. Confirm or cancel any scale fix preview on the source, target, or weapon first. If a file changes, select the inputs again and start a new preview.
+
 ## Edit Keyframes and Curves
 
 1. Choose **Edit Clip** (编辑动画) on a clip in the same file. Expand a node and select a bone or channel. Press `G` to move, `R` to rotate, or `S` to scale a bone. To swing the forearm and hand together, select the elbow joint. With **Auto Key** on, confirming a transform creates a key. With it off, use **Insert Pose** or **Restore Pose**.
