@@ -22,6 +22,15 @@ Click a GLB or glTF file to see its properties on the right. In a GLB tab, selec
 
 File size covers the selected file alone. External images and buffers are separate. These figures cannot predict GPU memory use, frame rate, or GPU time. If a reference cannot be read, check the indicated entry and refresh.
 
+## Batch Rename GLB Content
+
+1. Double-click a GLB to open its own tab. In the content tree, use **Ctrl** to add items or **Shift** to select a range. Right-click a selected row and choose **Batch Rename…**. An item shared by several scenes appears once.
+2. Check the **Original ID** and **Original Name**, then edit **New Name** in each row. To apply a prefix or suffix to every original name, enter it and click **Preview from Original Names**. This replaces manual changes in the table.
+3. After editing, click **Check Names**. The table scrolls to the first conflict. Resolve blank or duplicate names in the **Conflict** column and check again. You can swap two names in one operation. Joints and nodes share a case-insensitive namespace. If a joint is locked, cancel and unlock it or select a different set of items.
+4. Click **Confirm Rename** to update the draft. Undo or redo changes the entire batch. Save to write the GLB. Cancelling or changing the selection discards the preview.
+
+You can rename nodes, joints, skins, animations, materials, textures, images, and cameras. Shared resources, joint bindings, and animation targets keep their identities. Check scripts and other external references that look up joints or sockets by name. To rename a file on disk, use **Files** and review the affected references.
+
 ## Find References and Repair Missing Assets
 
 1. **Check uses before moving.** Right-click one asset and choose **View References** (查看引用). The central **Asset References** tab lists files that refer to it directly. Click a text result to jump to it. The query finds direct paths in scene placements, animation controllers, configuration files, and project Rust sources. Check dynamically constructed paths and internal model dependencies separately before deleting an asset.
