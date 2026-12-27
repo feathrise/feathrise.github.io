@@ -14,6 +14,20 @@ A built-in cube or plane becomes an embedded scene mesh when you first confirm a
 
 Choose a tool for the object you want to change. Use [terrain sculpting](./terrain.md#sculpt-hills-and-caves) for land and [skin and skeleton tools](./character.md#build-a-skeleton-and-fix-skin-weights) for character deformation. Entering ordinary mesh modeling pauses animation and shows the rest pose. Existing clip drafts are kept.
 
+### Copy Models to Another GLB
+
+To add a sword and its scabbard to a character, open the weapons and the character in separate tabs from **Files**. You can also create and open a blank GLB from **New**.
+
+1. In the weapons tab, select the sword in **GLB Tree**. Hold `Ctrl` and select the scabbard. Selecting a parent includes its children.
+2. Click **Copy Models**, switch to the destination tab, and click **Paste Models**. You can also right-click a node to copy and the destination file root to paste, or drag the selected nodes onto the destination tab. After hovering to switch tabs, you can also release over the file root or its model viewport. With the pointer over a content row or the controls, use `Ctrl+C` and `Ctrl+V`.
+3. Inspect the models and clips in the destination tab. **Undo** removes the whole group and **Redo** restores it. Save the destination GLB to use it independently.
+
+`Shift` selects a range of visible rows. If a group or primitive has no resource ID of its own, select the containing node before copying.
+
+**Copy Models** captures the version you see, so you can close the source tab afterward. Keep the source open during a drag. Press `Esc` to cancel. The copy preserves hierarchy, transforms, and complete transferable clips. Models copied together keep shared meshes, materials, and textures. If a skin, an animated parent outside the selection, or a missing dependency prevents the copy, the destination stays unchanged. Follow the message to adjust the selection and try again.
+
+Copying between file tabs leaves the source intact. Dragging a mesh between referenced GLBs in the scene tree still moves it. Both files share that undo and save operation.
+
 ### Select and Transform Vertices, Edges, and Faces
 
 1. Select a mesh and press `Tab` or click **Mesh Edit**. Press `1` for vertices, `2` for edges, or `3` for faces. Click a visible element to select it. Hold `Shift` to add or remove elements, press `A` to select all, or press `B` and left-drag a selection box.
