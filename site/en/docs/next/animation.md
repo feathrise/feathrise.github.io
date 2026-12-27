@@ -20,6 +20,11 @@ Use **Previous** and **Next** to review out-of-range references, missing externa
 
 Choose **Close Checks** or press Esc to exit. Run the check again after changing the selection. The check leaves your file unchanged. If the file fails to load, resolve the error and reopen it. If only the model preview fails, the report covers the references the editor could read.
 
+## Clean Up Unused GLB Resources
+
+- **Clean up unused resources** — Open the full model in its own GLB tab and choose **Clean Up Unused Resources…**. The preview covers the entire file. Use **Previous** and **Next** to review the meshes, materials, textures, and images marked for removal, then compare old and new indices for the resources you keep. For items with a tree row, choose **Locate** to select it. Run the preview again to continue after changing the selection. If two objects share a texture and you delete one object, the other keeps the texture.
+- **Before confirming** — The list can include unassigned library resources. Press Esc to cancel if you need to keep them. If indices change, check for references to the old indices in closed scenes and scripts. If an open scene still uses an affected index, resolve the reported reference first. Choose **Confirm Cleanup** to update the draft. You can undo or redo the whole change in one step. Save to write it to disk. Saving alone never removes unused resources.
+
 ## Extract Root Motion or Create an In-Place Clip
 
 Suppose a character dashes forward and turns. You can transfer the movement and turn to a second character, scaling the distance by the ratio of their leg lengths. You can also make an in-place clip if your game controls movement.
