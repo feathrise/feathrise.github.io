@@ -2,6 +2,8 @@
 
 In **Editor 3D**, create or select a terrain or water object, then choose a tool. Use **Select** on the left of the viewport to pick an object and **Edit** to paint. Check the target and mode in the tool's feedback area. Question marks open contextual help. Empty projects ship without art presets. Create your own in the relevant library.
 
+**While terrain loads** — If the editor says the ground height is unavailable, it keeps your current selection. Even if you can see an object beneath the pointer, wait for the terrain above it to load, then click again to select an object or [set a placement point](./scene.md#place-snap-and-apply-transforms). In a scene without terrain, you can select GLB models directly.
+
 ## Sculpt Hills and Caves
 
 1. Open the terrain group under **Mesh**. Choose **Height Terrain** for hills and roads or **Voxel Terrain** for multiple surfaces above one another. Set dimensions and orientation. Choose **Enter Coordinates** and click **Create at Coordinates**, or choose **Click in Viewport**, click **Start Placement**, and pick a spot. To adjust existing terrain, select it in the tree and edit its properties.
