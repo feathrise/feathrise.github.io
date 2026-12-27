@@ -18,6 +18,20 @@
 4. Select a position, rotation, or scale channel and open **Curve**. Select X, Y, or Z to edit a component, or use **XYZ** to show all three. Use **Pin Curve** for comparison while switching tracks. Drag keys to adjust time and value. Rotation shows degrees. Add intermediate poses to record full turns. Cubic splines support manual, automatic, and smooth tangents.
 5. Box-select keys and use **Scale Keys** with a duration factor of 0.5 to halve their time span. You can also reverse the selection, reduce keys within a tolerance, or close a loop.
 
+## Check All Clips
+
+1. Select a clip in a writable GLB and choose **Edit Clip**. Insert or restore any temporary pose and close the clip mixer. To check loop seams, set playback to **Loop** first.
+2. Choose **Manage Clips → Check All Clips**. Playback pauses while the editor checks every clip in this file, including unsaved edits. Press `Esc` to cancel. The check leaves your current clip selected and the file unchanged.
+3. Use **Previous** and **Next** below the timeline to review the results. Choose **Locate** to jump to the clip, bone and exact time. For example, frame 7.5 at 30 FPS lands at 0.25 seconds even though the current frame readout rounds to 8. Locating a finding preserves visibility, solo and lock settings in [Bone Collections](./character.md#build-a-skeleton-and-fix-skin-weights). Choose **Close Report** when you're done.
+
+When you double-click another clip from the same GLB in the file tree, the report closes temporarily and any fix preview ends. Choose **Edit Clip** to resume at the same finding. Run the check again after changing a key, undoing an edit, saving or reopening the file.
+
+The report flags possible rotation flips, unusual scale, foot sliding and pose differences across loop seams. For in-place walks and runs with alternating foot contact, the check accounts for forward travel. If the planted foot drifts more than 4 cm, the report marks the time of greatest drift. Clips without a reliable gait estimate appear separately with a reason. After switching to **Loop**, run the check again to update the seam results.
+
+When **Preview Fix** is available, use it to inspect a correction to a single scale key. The target must be visible and unlocked. The previous and next keys on the linear track must have matching positive values on all three axes. While previewing, you can't paste clips, replace materials, undo edits or save this file.
+
+Choose **Cancel Preview** or press `Esc` to return to the original pose. To keep the fix, wait for the viewport to show it, then choose **Create Fixed Copy**. The original clip stays intact. Undo once to remove the copy, or choose **Save** to write it to the GLB. Run the check again to compare the two clips.
+
 ## Add Events and Combine Clips
 
 - **Mark an event.** Move the playhead and choose **Manage Clips → Add Event**. Enter a name and start time in seconds. Leave the end blank for a point event or enter an end time for an interval. Optional JSON parameters can describe a cue, such as `{"foot":"left"}`. Click existing markers on the event row to edit or remove them. The SDK controller reports these events to your game.
