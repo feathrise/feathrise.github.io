@@ -10,6 +10,17 @@
 - **Match different bone names.** After copying clips, open **Skeleton Mapping** on the target. Check the source and target columns. Select a row and use **Choose Source Bone** or **Choose Target Bone** to correct it. You can explicitly leave optional joints unassigned. Click **Apply Mapping**, preview, then **Paste Retargeted**. Save the target GLB to reuse this mapping for other clips with the same source skeleton. Animation controllers also read it when playing external clips directly. If a joint is missing or assigned twice, check the bone names in both columns. Leave an optional target blank only if you want to skip it, then apply the mapping again.
 - **Save a combination** — Select objects, skeletons, animations, materials, textures, images, or cameras in one file. Choose **Save Selection As…** (所选另存为…) and enter a relative `.glb` path under the project asset root. Objects include the meshes, skins, and textures they use. Selecting only clips includes the required node hierarchy. The copy includes applied animation drafts. The original tab remains editable.
 
+## Extract Root Motion or Create an In-Place Clip
+
+Suppose a character dashes forward and turns. You can transfer the movement and turn to a second character, scaling the distance by the ratio of their leg lengths. You can also make an in-place clip if your game controls movement.
+
+1. Select one clip in the GLB tree. To make a copy on the current model, choose **Extract Root Motion**. To transfer the motion, choose **Copy Clips**, leave the source tab open, switch to the target GLB, and choose **Retarget Copied Root Motion**. The target can start with no clips. If the joints are unclear, review and apply **Skeleton Mapping** on the target first.
+2. Scrub the timeline and switch between **With Motion** and **In Place** to compare the same instant. **With Motion** keeps the movement and turn. **In Place** holds the hips at their starting point and removes the horizontal turn relative to the starting direction. Both show the hip path of the moving version. If the path is missing, check whether a bone collection hides the hips.
+3. Select your preferred version and choose **Bake as New Clip**. The timeline selects the new clip, which keeps the original events. The original clip stays intact. To leave without creating a clip, choose **Close Preview**.
+4. To edit the new clip or undo the addition, choose **Edit Clip** on the timeline. You can then use **Undo** or **Redo** on the top toolbar. To keep the baked result as it is, simply save the target GLB.
+
+At least one joint from the root through the hips must have translation or rotation keys. Insert or restore any temporary pose and confirm or cancel any scale fix preview before starting. Press `Esc` to cancel processing. If either file changes, review the changes and preview again.
+
 ## Edit Keyframes and Curves
 
 1. Choose **Edit Clip** (编辑动画) on a clip in the same file. Expand a node and select a bone or channel. Press `G` to move, `R` to rotate, or `S` to scale a bone. To swing the forearm and hand together, select the elbow joint. With **Auto Key** on, confirming a transform creates a key. With it off, use **Insert Pose** or **Restore Pose**.
