@@ -69,6 +69,8 @@ To keep a wrist on a handle, open the character GLB in its own tab, edit one of 
 
 Controls and constraints belong to the model and affect its unbaked clips. Each clip records its own control keys. Check which chains are driven before editing the skeleton.
 
+When an animation controller plays an unbaked clip on this model, it solves the model’s constraints in real time. During a blend, any baked clip with a nonzero weight temporarily disables the entire set of model constraints. This keeps the wrist or head from moving twice. To check live tracking, wait until all baked clips reach zero weight. Enabled constraints are checked for circular dependencies even at zero weight.
+
 ## Animate Morph Targets and Materials
 
 For a smile, select the mouth mesh's triangle primitive under `Scene0` in a complete GLB. In the **Inspector**, choose **New Shape Key** (新建形态键). The model returns to its rest pose. Select vertices, edges, or faces at the corners of the mouth within one primitive. Enter a local XYZ offset and click **Apply Shape Key**. Save the source GLB and wait for it to reload. Edit a clip in that model, select the node, and click **Add Shape Key Track**. One channel stores all the shape key weights for that node. Use the previous and next buttons to pick a target and vary its weight over time.
