@@ -12,6 +12,14 @@
 - **Review issues** — Missing external files, out-of-range indices, and fields the editor could not fully check appear before the resources. The check leaves your document unchanged. Choose **Close Checks** or press Esc to exit. Run the check again after changing the selection.
 - **Save a combination** — Select objects, skeletons, animations, materials, textures, images, or cameras in one file. Choose **Save Selection As…** (所选另存为…) and enter a relative `.glb` path under the project asset root. Objects include the meshes, skins, and textures they use. Clips include the required node hierarchy, plus the meshes needed for morph or material tracks. The copy includes applied animation drafts. The original tab remains editable.
 
+## Check an Entire GLB and Locate Issues
+
+Open a GLB and choose **Check GLB** in the properties panel. You can start with no selection. Even if you select just one clip, the check covers unused resources in the current draft. To see who uses a particular item, select it and choose **Check Dependencies**.
+
+Use **Previous** and **Next** to review out-of-range references, missing external resources, and extensions the editor cannot fully inspect. For example, `materials[1] /normalTexture/index → textures[99]` points to the second material’s normal map. **Locate** expands the tree and selects that material. On a dependency page, **Locate** selects the user currently shown. For resources without a tree row, such as buffers, use the table index and field in the report.
+
+Choose **Close Checks** or press Esc to exit. Run the check again after changing the selection. The check leaves your file unchanged. If the file fails to load, resolve the error and reopen it. If only the model preview fails, the report covers the references the editor could read.
+
 ## Extract Root Motion or Create an In-Place Clip
 
 Suppose a character dashes forward and turns. You can transfer the movement and turn to a second character, scaling the distance by the ratio of their leg lengths. You can also make an in-place clip if your game controls movement.
