@@ -34,5 +34,16 @@ export default {
       return ()=>h(DefaultTheme.Layout,null,{'doc-before':()=>h(Edition,{ctx:ctx.value})})
     }
   },
-  enhanceApp({app}) { app.component('Landing',Landing) }
+  enhanceApp({app}) {
+    app.component('Landing',Landing)
+    // 只统计正式站点的浏览，排除本地预览和自动验收。站内翻页由 Cloudflare 自动跟踪。
+    if (import.meta.env.SSR || !import.meta.env.PROD) return
+    if (location.origin !== 'https://feathrise.github.io' || navigator.webdriver) return
+    if (document.querySelector('script[data-cf-beacon]')) return
+    const beacon = document.createElement('script')
+    beacon.type = 'module'
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+    beacon.dataset.cfBeacon = '{"token":"c5403f61353243ec9fc8cee49bc700f7"}'
+    document.head.append(beacon)
+  }
 }
