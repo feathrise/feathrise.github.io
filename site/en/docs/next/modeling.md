@@ -160,6 +160,17 @@ In the 3D viewport, open **UV & Materials** and select faces. Switch to the **In
 
 To change the material on a whole piece of clothing, select an object with a mesh in **GLB Tree**. Find the primitive under **Inspector → Replace Material Slot** (替换材质槽). Drag a material from that file's **Materials** group onto the slot. Check the viewport and save. The change affects only that slot on the target object. Saving also includes animation drafts in the same file.
 
+To apply a tile material to an inn roof, open the inn and the material library in separate GLB tabs in the same project.
+
+1. In the inn's **GLB Tree**, select the object that contains the roof. Open **Inspector → Replace Material Slot** and select the roof's primitive slot. You can import a material even if every slot shows **Default material**.
+2. Switch to the library tab and expand **Materials** in **GLB Tree**. If the group is hidden, turn off **Compact View**.
+3. Drag the tile material over the inn tab and hold until the editor switches tabs. Continue dragging to the roof slot. When you see **Release to copy the material and textures to this primitive**, release the mouse button. Releasing on the tab skips the import.
+4. Check the roof in the viewport. Only that primitive changes. The walls and other objects sharing the mesh keep their original materials. In the inn's material slot panel, click **Undo** or **Redo** once to reverse or restore the entire import. Click **Save GLB** to keep the change.
+
+The inn GLB stores the material settings, textures, images, and samplers. The roof keeps its appearance even if you move the library file. The import leaves the library unchanged and copies none of its geometry.
+
+If the target primitive lacks a UV set required by a texture, the import stops and the destination draft stays unchanged. If UV0 is missing, [unwrap the mesh](#edit-uv-islands-and-seams) and try again.
+
 ### Paint on the Model
 
 1. Open **Paint Texture**. Existing base color textures keep their resolution. If you need a starting image, select faces and click **Blank Texture** to create and assign a white 512 × 512 texture.
