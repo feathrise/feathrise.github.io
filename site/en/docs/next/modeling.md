@@ -171,6 +171,14 @@ The inn GLB stores the material settings, textures, images, and samplers. The ro
 
 If the target primitive lacks a UV set required by a texture, the import stops and the destination draft stays unchanged. If UV0 is missing, [unwrap the mesh](#edit-uv-islands-and-seams) and try again.
 
+### Preview a material on a sphere
+
+Open a GLB in its own tab. If you're previewing a clip from another GLB, end the preview first. Expand **Materials** in **GLB Tree** and click a material name. If the group is hidden, turn off **Compact View**.
+
+The material sphere appears even if the file contains only materials and textures. Right-drag to orbit and inspect surface relief and reflections. Press `F` to frame the sphere. Click another material to compare it from the same angle.
+
+Click the file root or select another type of item to exit the preview. If the previous scene or primitive is still available, the viewport restores it and your original view. A library without a scene returns to the resource list. You can't place the sphere in a scene. It stays out of the saved GLB and the undo history.
+
 ### Replace one texture on a primitive
 
 To change the roof's base color map while keeping its normal and roughness maps, drag in a single texture. If you're previewing a clip from another GLB, end the preview first to reveal the material slots.
