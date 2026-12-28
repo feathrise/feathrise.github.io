@@ -27,6 +27,14 @@ npm run dev
 - 配图放在 `site/public/media/` 并通过 `/media/文件名.webp` 引用。为变化的图片使用新文件名，保留历史截图。现有截图来自[编辑器 0.4.0-preview.1](https://github.com/feathrise/feathrise/tree/0786c7fee42d01383eb0c6abb586d7c3682cf2c3/docs/media)。
 - [版本表](versions.mjs)登记公开发行和章节导航。[同步脚本](scripts/同步手册.mjs)只生成两种语言的版本目录页、SDK 和插件参考及许可。英文参考导读在 `translations/` 维护。
 
+## 维护 SDK 代码指南
+
+- [中文入口](site/api/index.md)和[英文入口](site/en/api/index.md)同名配对，小节顺序与层级保持一致。在 [apiGuides](versions.mjs) 登记页面名、双语标题和适用的手册章节。手册通过版本栏显示对应的代码入口。
+- 两种语言共用[可下载的示例文件](site/public/examples/0.4/)。用 `<<< @/public/examples/0.4/gameplay.rs` 嵌入完整文件，或用 `<<< @/public/examples/0.4/gate.rs#setup` 引入 `// #region setup` 和 `// #endregion setup` 之间的代码。下载始终指向完整文件，例如 `<a href="/examples/0.4/gate.rs" download>gate.rs</a>`。构建检查区段、渲染代码、下载文件和指南入口。SDK 原有入口和组件声明由同步脚本按公开提交提取。
+- [场景预检](site/api/scenes.md)独立运行。[角色控制](site/api/character.md)、[碰撞](site/api/collision.md)、[动画](site/api/animation.md)、[界面](site/api/ui.md)和[音效](site/api/audio.md)共用一个 `gate.rs`。画布绑定和 OGG 是可选替换片段，绑定场景角色另用 `controller_keys.rs`。
+- [存档](site/api/saves.md)在 `feathrise_project_rules` 包中用两个进程核对写入、恢复和失败分支。[原生插件](site/api/plugins.md)沿用 `examples/native_plugin` 的独立清单和构建脚本，分别验证会话、动态库元数据和实际编辑器加载。
+- 在对应 SDK 标签的独立副本里按[接入指南](site/api/index.md)完成首次检查，再按[按键](site/api/gameplay.md)和[宝箱](site/api/placements.md)教程接入示例。运行 `cargo check --locked -p minimal_project` 和[规则测试](site/api/testing.md)，核对编译结果和规则行为，再启动工程验证实际交互。更新 SDK 时一起核对源码链接、首次锁文件说明和示例目录。
+
 ## 收录新版本
 
 1. 核对发布范围，将两套 `next/` 章节各复制到独立的新版本目录。校对发布时的操作步骤，将指向编辑器 `main` 的源码链接固定到对应公开提交。保留已有版本路径、原文、下载信息和媒体。

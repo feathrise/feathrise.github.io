@@ -1,7 +1,7 @@
 // 共用站点结构，语言切换时保持相同页面和发行版本。
 import { configureSections } from './双语小节.mjs'
 import { defineConfig } from 'vitepress'
-import { chapters, current, editor, github, references, editions, editionLabel, slugify } from '../../versions.mjs'
+import { apiGuides, chapters, current, editor, github, references, editions, editionLabel, slugify } from '../../versions.mjs'
 
 function theme(en) {
   const root = en ? '/en' : ''
@@ -43,6 +43,8 @@ function theme(en) {
       ]},...sidebars[doc].slice(1)],
       [root+'/api/']:[{text:'Feathrise SDK',items:[
         {text:tr('接入指南','Overview'),link:root+'/api/'},
+        ...apiGuides.map(([id,cn,us])=>({text:tr(cn,us),link:root+'/api/'+id+'.html'}))
+      ]},{text:tr('SDK 与插件参考','SDK & plugin guides'),items:[
         ...references.map(([id,cn,us])=>({text:tr(cn,us),link:root+'/api/generated/'+id+'.html'}))
       ]}]
     },

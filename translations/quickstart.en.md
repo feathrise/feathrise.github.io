@@ -1,6 +1,6 @@
 # Run the SDK examples
 
-Follow the [setup guide](/en/api/) and run `cargo run --locked` in either directory below. Both projects share a Cargo lockfile, build directory and demonstration plugin.
+Follow the [setup guide](/en/api/) to check out tag `0.4.0` and verify `Cargo.lock` first. Then run `cargo run --locked` in either directory below. Both projects share a Cargo lockfile, build directory and demonstration plugin.
 
 | Directory | Who creates the Bevy App? |
 | --- | --- |

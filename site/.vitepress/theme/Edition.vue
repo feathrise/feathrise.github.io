@@ -2,12 +2,15 @@
 <script setup>
 import { computed } from 'vue'
 import { useData, useRouter } from 'vitepress'
-import { editions, editionLabel, editor } from '../../../versions.mjs'
+import { apiGuides, current, development, editions, editionLabel, editor, sdk } from '../../../versions.mjs'
 const {page,lang}=useData()
 const {go}=useRouter()
 const en=computed(()=>lang.value==='en')
 const match=computed(()=>page.value.relativePath.match(/(?:^|\/)docs\/([^/]+)\/(.*)\.md$/))
 const edition=computed(()=>editions.find(r=>r.id===match.value?.[1]))
+// 只在配套发行版和开发版给出示例入口，链接标明实际使用的 SDK。
+const guides=computed(()=>[current,development].includes(edition.value)
+  ? apiGuides.filter(([, , , topics])=>topics.includes(match.value[2])) : [])
 function change(event){
   const id=event.target.value
   const target=editions.find(r=>r.id===id)
@@ -34,5 +37,9 @@ function change(event){
     </label>
     <a v-if="edition.tag" :href="editor+'/releases/tag/'+edition.tag">{{ en ? 'Release notes' : '发行说明' }} ↗</a>
     <a v-else :href="(en?'/en':'')+'/docs/'">{{ en ? 'Unreleased · Browse releases' : '尚未发布 · 查看发行版' }} →</a>
+    <nav v-if="guides.length" class="guides" :aria-label="en ? 'SDK examples' : 'SDK 示例'">
+      <span>SDK {{ sdk.tag }}</span>
+      <a v-for="guide in guides" :key="guide[0]" :href="(en?'/en':'')+'/api/'+guide[0]+'.html'">{{ guide[en ? 2 : 1] }} →</a>
+    </nav>
   </div>
 </template>

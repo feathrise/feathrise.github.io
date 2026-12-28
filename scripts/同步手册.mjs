@@ -1,4 +1,4 @@
-// npm run sync · 只生成版本目录、SDK 参考与许可，不写入任何手册章节。
+// npm run sync · 只生成版本目录、SDK 参考、示例摘录与许可，不写入任何手册章节。
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix } from 'node:path'
@@ -47,7 +47,11 @@ async function reference([name]) {
     if (/^(https?:|#)/.test(url) || references.some(([slug]) => url === slug + '.md')) return all
     return '](' + external(repo, version, url) + ')'
   })
-  write('site/api/generated/' + name + '.md', body + '\n')
+  // 公开原文按默认分支介绍启动流程。给固定版本的读者补充首次检查入口。
+  const localized = name === 'quickstart' && sdk.tag === '0.4.0'
+    ? body.replace('\n', '\n\n> 运行 0.4.0 时，请先按[接入指南](../index.md)检出对应标签并核对 Cargo.lock，再从下表选择示例目录。\n')
+    : body
+  write('site/api/generated/' + name + '.md', localized + '\n')
   // 英文导读里的代码直接提取自对应发行版，避免手写副本与示例分叉。
   const english = readFileSync('translations/' + name + '.en.md', 'utf8')
     .replace(/@example:(rust|json)/g, (_, language) => {
@@ -70,6 +74,13 @@ for (const en of [false, true]) {
   write('site' + path + 'index.md', title + '\n\n' + rows.join('\n') + '\n')
 }
 await Promise.all(references.map(reference))
+// 两种语言直接显示同一公开提交的入口和组件声明。观察器由教程中的可下载代码替换。
+const main = await read('feathrise_runtime', sdk.sha, 'examples/minimal_project/src/main.rs')
+const chest = await read('feathrise_runtime', sdk.sha, 'examples/support/treasure_chest.rs')
+const observer = chest.indexOf('\nfn report_chest(')
+if (observer < 0) throw Error('请按当前 SDK 更新宝箱示例')
+write('site/api/generated/main.rs', main + '\n')
+write('site/api/generated/treasure_chest.rs', chest.slice(0, observer))
 for (const repo of ['feathrise','feathrise_runtime']) {
   const license = await read(repo, repo === 'feathrise' ? current.sha : sdk.sha, 'LICENSE-MIT')
   write('site/public/' + repo + '-LICENSE.txt', license + '\n')
