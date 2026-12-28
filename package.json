@@ -5,6 +5,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "sync": "node scripts/同步手册.mjs",
+    "snapshot": "node scripts/SDK快照.mjs",
     "dev": "npm run sync && vitepress dev site",
     "build": "npm run sync && vitepress build site && node scripts/核对站点.mjs",
     "preview": "vitepress preview site"

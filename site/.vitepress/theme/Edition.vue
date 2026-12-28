@@ -1,57 +1,104 @@
-<!-- 旧版只有单页手册。能对应的节直接跳转，其他页回退到版本目录。 -->
+<!-- 手册、教程、SDK 共用版本选择和小节定位。旧单页手册只能映射已有的三个章节。 -->
 <script setup>
-import { computed, nextTick } from 'vue'
-import { useData, useRouter } from 'vitepress'
-import { apiGuides, current, development, editions, editionLabel, editor, sdk } from '../../../versions.mjs'
-const {page,lang}=useData()
-const {go}=useRouter()
-const en=computed(()=>lang.value==='en')
-const match=computed(()=>page.value.relativePath.match(/(?:^|\/)docs\/([^/]+)\/(.*)\.md$/))
-const edition=computed(()=>editions.find(r=>r.id===match.value?.[1]))
-// 只在配套发行版和开发版给出示例入口，链接标明实际使用的 SDK。
-const guides=computed(()=>[current,development].includes(edition.value)
-  ? apiGuides.filter(([, , , topics])=>topics.includes(match.value[2])) : [])
-async function change(event){
-  const id=event.target.value
-  const target=editions.find(r=>r.id===id)
-  const anchors=en.value
+import { computed, nextTick, ref, watch } from 'vue'
+import { useRouter } from 'vitepress'
+import { editionLabel, editor, github, releases, tutorialsFor } from '../../../versions.mjs'
+
+const {ctx} = defineProps({ctx:Object})
+const {go} = useRouter()
+const tr = (cn,en)=>ctx.en ? en : cn
+const release = computed(()=>ctx.api?.release)
+const testedEditor = computed(()=>releases.find(r=>r.id===release.value?.editorId))
+const lesson = computed(()=>tutorialsFor(ctx.manual.id).find(t=>t.slug===ctx.slug))
+const guides = computed(()=>release.value?.guides.filter(g=>g[3].includes(ctx.slug)) ?? [])
+const version = computed(()=>ctx.section==='api' ? tr('SDK 版本','SDK version') :
+  ctx.section==='tutorials' ? tr('适用编辑器','Editor version') : tr('手册版本','Manual'))
+const notice = ref('')
+watch(()=>ctx,()=>{ notice.value='' })
+
+function targetPage(target,hash) {
+  if (ctx.section==='api') {
+    const {guides,references} = target.release
+    const found = guides.some(([s])=>s===ctx.slug) || references.some(([s])=>'generated/'+s===ctx.slug)
+    return {slug:found || ctx.slug==='index' ? ctx.slug : null,hash}
+  }
+  if (ctx.section==='tutorials') {
+    const found = tutorialsFor(target.id).some(t=>t.slug===ctx.slug)
+    return {slug:found ? ctx.slug : null,hash}
+  }
+  if (target.bilingual && ctx.manual.bilingual) return {slug:ctx.slug,hash}
+  const anchors = ctx.en
     ? {projects:'projects-and-viewport-modes',export:'project-export',config:'resources-and-writable-files'}
     : {projects:'工程与双模式视口',export:'工程导出',config:'资源与可写目录'}
-  let idInUrl=''
-  try { idInUrl=decodeURIComponent(location.hash.slice(1)) } catch { /* 无法解码的片段回到章节开头。 */ }
-  const hash=document.getElementById(idInUrl)?.closest('h2')?.id || idInUrl
-  const section=edition.value.bilingual ? match.value[2] : Object.keys(anchors).find(k=>anchors[k]===hash)
-  let dest=''
-  if(target.bilingual && section && section!=='index') dest=section+'.html'
-  const carry=target.bilingual && edition.value.bilingual && idInUrl
-  if(carry) dest+=location.hash
-  if(!target.bilingual && anchors[section]) dest='#'+anchors[section]
-  if(!target.bilingual && !edition.value.bilingual && ['sdk-来源','sdk-source'].includes(hash)) dest='#'+hash
-  const href=(en.value?'/en':'')+'/docs/'+id+'/'+dest
+  const heading = document.getElementById(hash)?.closest('h2')?.id || hash
+  const slug = ctx.manual.bilingual ? ctx.slug : Object.keys(anchors).find(k=>anchors[k]===heading)
+  if (target.bilingual) return {slug:slug || (!heading ? 'index' : null)}
+  if (!ctx.manual.bilingual) return {slug:'index',hash:heading}
+  return {slug:slug==='index' || anchors[slug] ? 'index' : null,hash:anchors[slug]}
+}
+
+async function change(event) {
+  const target = ctx.options.find(r=>r.id===event.target.value)
+  let id = ''
+  try { id = decodeURIComponent(location.hash.slice(1)) } catch { /* 损坏的片段回到章节开头。 */ }
+  const {slug,hash} = targetPage(target,id)
+  const page = slug && slug!=='index' ? slug+'.html' : ''
+  const href = ctx.href(ctx.section,target.id)+page+(slug && hash ? '#'+encodeURIComponent(hash) : '')
   await go(href)
-  if(!carry) return
-  // 复用目标正文实际生成的标题和双语别名。用户已另行导航时不再改动地址。
   await nextTick()
-  if(location.pathname+location.search+location.hash!==href || document.getElementById(idInUrl)) return
-  // 只清本次历史项中的失效片段。VitePress 的语言菜单通过 hashchange 跟随当前锚点。
-  const oldURL=location.href
-  history.replaceState(history.state,'',location.pathname+location.search)
-  window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}))
+  // 按目标页实际生成的标题与双语别名判断。保留原历史项，异步切页期间用户再次导航则不介入。
+  if (location.pathname+location.search+location.hash!==href) return
+  if (!slug) {
+    notice.value=tr('此版本没有对应章节，已打开该版本首页。','This topic is unavailable. Showing the version start page.')
+  } else if (hash && !document.getElementById(hash)) {
+    const oldURL = location.href
+    history.replaceState(history.state,'',location.pathname+location.search)
+    window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL,newURL:location.href}))
+    notice.value=tr('此版本没有对应小节，已回到章节开头。','This section is unavailable. Showing the start of the chapter.')
+  }
 }
 </script>
+
 <template>
-  <div class="edition" v-if="edition">
-    <label>{{ en ? 'Manual' : '手册版本' }}
-      <select :value="edition.id" @change="change">
-        <option v-for="r in editions" :key="r.id" :value="r.id">{{ editionLabel(r,en) }}</option>
+  <div v-if="ctx.selected" class="edition">
+    <label>{{ version }}
+      <select :value="ctx.selected.id" @change="change">
+        <option v-for="r in ctx.options" :key="r.id" :value="r.id" :selected="r.id===ctx.selected.id">{{ editionLabel(r,ctx.en) }}</option>
       </select>
     </label>
-    <a v-if="edition.tag" :href="(en?'/en':'')+'/docs/'">{{ en ? 'All versions' : '所有版本' }}</a>
-    <a v-if="edition.tag" :href="editor+'/releases/tag/'+edition.tag">{{ en ? 'Release notes' : '发行说明' }} ↗</a>
-    <a v-else :href="(en?'/en':'')+'/docs/'">{{ en ? 'Unreleased · Browse releases' : '尚未发布 · 查看发行版' }} →</a>
-    <nav v-if="guides.length" class="guides" :aria-label="en ? 'SDK examples' : 'SDK 示例'">
-      <span>SDK {{ sdk.tag }}</span>
-      <a v-for="guide in guides" :key="guide[0]" :href="(en?'/en':'')+'/api/'+guide[0]+'.html'">{{ guide[en ? 2 : 1] }} →</a>
-    </nav>
+    <template v-if="ctx.section==='docs'">
+      <a v-if="ctx.manual.tag" :href="ctx.href('docs','')">{{ tr('所有版本','All versions') }}</a>
+      <a v-if="ctx.manual.tag" :href="editor+'/releases/tag/'+ctx.manual.tag">{{ tr('发行说明','Release notes') }} ↗</a>
+      <a v-else :href="ctx.href('docs','')">{{ tr('尚未发布 · 查看发行版','Unreleased · Browse releases') }} →</a>
+      <nav v-if="guides.length" class="guides" :aria-label="tr('SDK 示例','SDK examples')">
+        <span>SDK {{ release.tag }}</span>
+        <a v-for="g in guides" :key="g[0]" :href="ctx.href('api')+g[0]+'.html'">{{ g[ctx.en ? 2 : 1] }} →</a>
+      </nav>
+      <span v-if="!ctx.api || !ctx.lessons" class="edition-note">
+        {{ tr('此版缺少的配套文档会从顶部导航打开当前发行版。','For sections missing from this edition, the top menu opens the current release.') }}
+      </span>
+    </template>
+    <template v-else-if="ctx.section==='tutorials'">
+      <a v-if="release" :href="ctx.href('api')">SDK {{ release.tag }} →</a>
+      <div class="guides">
+        <span>{{ tr('入门','Beginner') }} · {{ tr('约 '+lesson.minutes+' 分钟','About '+lesson.minutes+' min') }}</span>
+        <a :href="ctx.href('docs')">{{ tr('配套手册','Editor manual') }}</a>
+        <a v-if="release" :href="github+'/feathrise_runtime/archive/'+release.sha+'.zip'">{{ tr('SDK 示例工程源码包','SDK example projects') }} ↗</a>
+      </div>
+    </template>
+    <template v-else>
+      <a :href="ctx.href('docs')">{{ ctx.manual.tag ? tr('编辑器 ','Editor ')+ctx.manual.tag : tr('开发版手册','Development manual') }} →</a>
+      <div class="guides">
+        <a :href="github+'/feathrise_runtime/tree/'+release.sha" :title="release.sha">SDK {{ release.tag }} · {{ release.sha.slice(0,7) }} ↗</a>
+        <span>Bevy {{ release.bevy }} · Avian {{ release.avian }} · {{ tr('插件','Plugin') }} ABI {{ release.abi }}</span>
+        <a :href="ctx.href('api')+'#'+(ctx.en?'example-verification':'示例验证记录')">{{ tr('示例验证','Checks') }} {{ release.verified }}</a>
+      </div>
+    </template>
+    <span v-if="ctx.section!=='docs' && !ctx.selected.tag && testedEditor" class="edition-note">
+      {{ tr('开发版沿用以下配套版本的内容','Development docs currently use this release pair') }}
+      · <a :href="ctx.href('docs',testedEditor.id)">{{ tr('编辑器','Editor') }} {{ testedEditor.tag }}</a>
+      · <a :href="ctx.href('api',release.tag)">SDK {{ release.tag }}</a>
+    </span>
+    <span v-if="notice" class="edition-note" role="status">{{ notice }}</span>
   </div>
 </template>

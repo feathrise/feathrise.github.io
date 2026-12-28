@@ -2,7 +2,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
-import { current, editor } from '../../../versions.mjs'
+import { current, editor, sdk, tutorialEditions } from '../../../versions.mjs'
 const {lang} = useData()
 const en = computed(() => lang.value === 'en')
 const root = computed(() => en.value ? '/en' : '')
@@ -18,9 +18,9 @@ const views = computed(() => [
 ])
 const selected = computed(() => views.value[active.value])
 const cards = computed(() => [
-  [tr('实战教程','Tutorial'), tr('从一个立方体开始','Start with a cube'), tr('画出触发区域，走近平台，看它升起。','Draw a trigger and watch the platform rise as you approach.'),root.value+'/tutorials/'],
+  [tr('实战教程','Tutorial'), tr('从一个立方体开始','Start with a cube'), tr('画出触发区域，走近平台，看它升起。','Draw a trigger and watch the platform rise as you approach.'),root.value+'/tutorials/'+tutorialEditions[0].id+'/'],
   [tr('使用手册','Manual'),tr('让角色动起来','Animate a character'),tr('创建人形，校正骨骼，检查蒙皮权重。','Create a humanoid, adjust the rig and check skin weights.'),manual.value+'character.html'],
-  ['Feathrise SDK',tr('用 Rust 扩展工程','Extend your project with Rust'),tr('运行示例工程，把自己的插件装入 Bevy。','Run a sample project and add your own plugin to Bevy.'),root.value+'/api/']
+  ['Feathrise SDK',tr('用 Rust 扩展工程','Extend your project with Rust'),tr('运行示例工程，把自己的插件装入 Bevy。','Run a sample project and add your own plugin to Bevy.'),root.value+'/api/'+sdk.tag+'/']
 ])
 </script>
 

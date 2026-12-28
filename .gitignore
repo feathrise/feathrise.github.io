@@ -6,6 +6,8 @@ site/.vitepress/.temp/
 site/public/*-LICENSE.txt
 site/docs/index.md
 site/en/docs/index.md
-site/api/generated/
-site/en/api/generated/
+site/api/
+site/en/api/
+site/tutorials/*/
+site/en/tutorials/*/
 *.log
