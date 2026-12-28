@@ -171,6 +171,20 @@ The inn GLB stores the material settings, textures, images, and samplers. The ro
 
 If the target primitive lacks a UV set required by a texture, the import stops and the destination draft stays unchanged. If UV0 is missing, [unwrap the mesh](#edit-uv-islands-and-seams) and try again.
 
+### Replace one texture on a primitive
+
+To change the roof's base color map while keeping its normal and roughness maps, drag in a single texture. If you're previewing a clip from another GLB, end the preview first to reveal the material slots.
+
+1. In the inn tab, select the object containing the roof. Open **Inspector → Replace Material Slot** and match the roof's primitive number to the one in the tree. Both lists start at 0.
+2. Switch to the source tab and expand **Textures** in **GLB Tree**. If the group is hidden, turn off **Compact View**. Drag one texture row over the inn tab and hold until the editor switches tabs.
+3. Five buttons appear under each primitive during the drag. Release on **Base Color** under the roof primitive. For another map, release on **Normal**, **Metallic-Roughness**, **Occlusion**, or **Emissive**. Releasing on the primitive row leaves the texture unchanged.
+
+The new texture supplies the image and sampler. An existing slot keeps its UV set, texture transform, and material settings. A new slot uses UV0 by default. If the primitive lacks the required UV set, the draft stays unchanged.
+
+If an animation drives material properties through `KHR_animation_pointer`, you can replace a texture in place on an unshared material. If the edit requires a separate copy, the editor cancels the replacement and shows the material index so the primitive keeps its animation.
+
+Other maps and objects sharing the material keep their original appearance. Replacing a baked output preserves the original material and removes the outdated node graph from the edited copy. Click **Undo** or **Redo** once to reverse or restore the entire change. Check the viewport and click **Save GLB**. The new texture remains available even if you move the source file.
+
 ### Paint on the Model
 
 1. Open **Paint Texture**. Existing base color textures keep their resolution. If you need a starting image, select faces and click **Blank Texture** to create and assign a white 512 × 512 texture.
