@@ -1,0 +1,201 @@
+{
+  "sdk": {
+    "tag": "0.4.0",
+    "sha": "b831cc3e1aae2ab135c68133fffba5f38199e383",
+    "editorId": "0.4",
+    "bevy": "0.20.1",
+    "avian": "0.8.0",
+    "abi": 2,
+    "examples": "0.4",
+    "verified": "2026-12-28",
+    "guides": [
+      [
+        "scenes",
+        "场景管理与启动检查",
+        "Manage scenes and check startup",
+        [
+          "scene",
+          "projects"
+        ]
+      ],
+      [
+        "character",
+        "用键盘控制角色",
+        "Move a character with the keyboard",
+        [
+          "character"
+        ]
+      ],
+      [
+        "collision",
+        "检测角色进入感应区",
+        "Detect entry into a sensor",
+        [
+          "interaction"
+        ]
+      ],
+      [
+        "animation",
+        "播放动画与切换角色状态",
+        "Play animations and switch character states",
+        [
+          "animation",
+          "character"
+        ]
+      ],
+      [
+        "ui",
+        "显示计数与绑定界面",
+        "Display a counter and bind a UI",
+        [
+          "ui"
+        ]
+      ],
+      [
+        "audio",
+        "触发一次性音效",
+        "Play a one-shot sound",
+        [
+          "interaction",
+          "files"
+        ]
+      ],
+      [
+        "gameplay",
+        "用按键触发演出",
+        "Trigger a cinematic from code",
+        [
+          "rules",
+          "cinematics"
+        ]
+      ],
+      [
+        "placements",
+        "读取每个宝箱的场景数据",
+        "Read data from each chest",
+        [
+          "scene"
+        ]
+      ],
+      [
+        "testing",
+        "无窗口测试变量与触发规则",
+        "Test variables and rules without a window",
+        [
+          "interaction",
+          "rules"
+        ]
+      ],
+      [
+        "saves",
+        "保存与恢复游戏进度",
+        "Save and restore game progress",
+        [
+          "rules",
+          "config"
+        ]
+      ],
+      [
+        "plugins",
+        "开发原生作者插件",
+        "Build a native editor plugin",
+        [
+          "projects"
+        ]
+      ],
+      [
+        "reference",
+        "Rust API 速查",
+        "Rust API reference",
+        [
+          "projects",
+          "config"
+        ]
+      ]
+    ],
+    "references": [
+      [
+        "quickstart",
+        "运行 SDK 示例",
+        "SDK examples"
+      ],
+      [
+        "editor-components",
+        "工程自定义组件",
+        "Editor components"
+      ],
+      [
+        "project-rules",
+        "工程变量与触发",
+        "Variables and triggers"
+      ],
+      [
+        "cinematics",
+        "剧情演出",
+        "Cinematics"
+      ],
+      [
+        "native-plugins",
+        "原生插件开发",
+        "Native plugins"
+      ],
+      [
+        "author",
+        "编辑器作者插件",
+        "Authoring plugins"
+      ]
+    ]
+  },
+  "editor": {
+    "id": "0.4",
+    "tag": "0.4.0-preview.1",
+    "sha": "0786c7fee42d01383eb0c6abb586d7c3682cf2c3",
+    "bilingual": true
+  },
+  "files": {
+    "sdk/0.4.0/zh/animation.md": "e71353c15b9b42c71143511c13c8bc4de6ef3450f6df863579f71a7aedf3314f",
+    "sdk/0.4.0/zh/audio.md": "517a6db5ec4fca8f6b591cb714632aee12e61c30c2e0dd6e9bd056a97cb0b44c",
+    "sdk/0.4.0/zh/character.md": "eefde5064fb05e1935f3b710c8b22d108a8dc90e371081d8f4965a3d091e62d7",
+    "sdk/0.4.0/zh/collision.md": "537012c810de7c2736008b93022982659d8bb7bf88741dcce3658dbe360036c6",
+    "sdk/0.4.0/zh/gameplay.md": "5b013d4384beddd6bc39ee5e201437be8063acef957e18d1559416f34be33def",
+    "sdk/0.4.0/zh/index.md": "7a045a39b3c362707215c0904e7581f49ca9390617c4f596995d527523c07278",
+    "sdk/0.4.0/zh/placements.md": "da60d02928efa06326e6fe3659f20dd05ecaa12b5d5abebbc231fb4087b9a224",
+    "sdk/0.4.0/zh/plugins.md": "e3f4089411bca1acef9453dd97af2495dcfcca77b9023655691db303c5b06dc3",
+    "sdk/0.4.0/zh/reference.md": "c35ef39ff31f038a8cf4d195e875e3eead4715e20f45c62c63ce7a26815e2ec6",
+    "sdk/0.4.0/zh/saves.md": "8ad675f4c1ce5c2cd861ca090f47f17ccaa0b19d36491537347bfd439d65d222",
+    "sdk/0.4.0/zh/scenes.md": "2daa549699807977d46919f79d65d858de11ad2d410c2bdcd67cce573ba89e13",
+    "sdk/0.4.0/zh/testing.md": "f4333263e70591ebf49214d4b85757f7525e91fc85cb887380869c2b91a8392f",
+    "sdk/0.4.0/zh/ui.md": "7830414839d788cb07121100d3f8d2102daab3bb4c416cc808a990902cfdea8a",
+    "sdk/0.4.0/en/animation.md": "accbb17624b47dc57e2c6111778fb791d682dc8b04c2838a994892b28ab38e89",
+    "sdk/0.4.0/en/audio.md": "8177cc9b847fa5f26adea87c39ee8c5c9438f0edbfd96cbb5d5b592737736735",
+    "sdk/0.4.0/en/character.md": "6173226cfd964ec9a139806aacf2187294d5135d9d2376007a59795e9ba58505",
+    "sdk/0.4.0/en/collision.md": "36d3b8102f0272516253a61c425a9d5008c37424705de54da5fc2ae941639bdf",
+    "sdk/0.4.0/en/gameplay.md": "d1709740ada4769b3c38400e578080bfcbb770fb1001d9b4a2bf7277253e8d8a",
+    "sdk/0.4.0/en/index.md": "8421ddb036af03939de29b7d1d818d22733eb9628f2a401884958ad74b15a231",
+    "sdk/0.4.0/en/placements.md": "cae9bfb38a1aa92a8aadd6f445cd69e54104ae412a819ed83232f264ae9c0684",
+    "sdk/0.4.0/en/plugins.md": "f9802de3048cb242823f04068b0c296b086e390868ee074bbd47496fb96b38f2",
+    "sdk/0.4.0/en/reference.md": "dd0976ed580409b41ae5ed05b7ef1e5b1ae0422a4f8133d3b53cf8520554f142",
+    "sdk/0.4.0/en/saves.md": "b7c12daf33c05de3247860fab5baad68c1190daf541fb5354cf3db6d1ec5a494",
+    "sdk/0.4.0/en/scenes.md": "656ab1c70c765afb1c16b7970ae84f13335bf199ed122b350d3b6bd39dff0c22",
+    "sdk/0.4.0/en/testing.md": "468adc8074c8ebaca8916e28bc6033884fc0bb49c610a21e82c8239c7f576717",
+    "sdk/0.4.0/en/ui.md": "1d5d5eeca0d8e3fd46d7449af30cf56b6f3d501aeaa775f360c2ade497e7e5af",
+    "sdk/0.4.0/translations/author.en.md": "77d382672a69725f053c6b582471176e19d76581eb59a1cf95abce7d60b63b4e",
+    "sdk/0.4.0/translations/cinematics.en.md": "d5d5c2c28e356c9dad9dbf6052cc86df0318c56ceb1104aec1956f38c0c8eb60",
+    "sdk/0.4.0/translations/editor-components.en.md": "d2c5048e4be69adf05abbfe9727c742523edb37271dd7140a57165039b3efea6",
+    "sdk/0.4.0/translations/native-plugins.en.md": "3f0b607f969f21845c6f2854f10bc76bf244af74ac12a6aa54793a1b23f998e4",
+    "sdk/0.4.0/translations/project-rules.en.md": "c90e5ec4250e048927a7950d5933c2ad7f612fe6cd53c7f839d9642a9ac9dcf4",
+    "sdk/0.4.0/translations/quickstart.en.md": "af86d7b74a92ab39209bc509311891127f20ee3165b8db35493348d010e09d76",
+    "site/public/examples/0.4/controller_keys.rs": "14d884a16f89139ad299e53c5055b4676f6fcab881e3cb77cc12ce4c2eba3e3b",
+    "site/public/examples/0.4/counter_plugin.rs": "b3c7bebeee4903604bc6b28b27d2e8852cc691f05118abee186da8d6ea98fd0e",
+    "site/public/examples/0.4/gameplay.rs": "4b3c19a0a185655428edd697faae62a72e1f7249775a9c9b1c1708bfcf8a5733",
+    "site/public/examples/0.4/gate.rs": "60c43054efdfa754d7f0a2b55dd96bedbe4175d9afa0cbac0faed4b62d52b55c",
+    "site/public/examples/0.4/ogg_chime.rs": "4b43a828e15dbf8163fea34cce0f784ad8383327107f3248a1332d6a87c1793d",
+    "site/public/examples/0.4/panel_binding.rs": "0dda139810b1438ba491be4288bc4f103e1d53e04ec925a92a26d1ec3054efab",
+    "site/public/examples/0.4/project_rules.json": "c7234fd83861a8c0a75ad493fcb15b7edd30ef101d1fc64b3befa9108ab5d49e",
+    "site/public/examples/0.4/report_chest.rs": "4aed7c04594b16f89de93ad93f10bb12bf2e9e006cae309e1b9f4ab0f1a39b75",
+    "site/public/examples/0.4/save_slot.rs": "c7006557b96fa75b8481934941e13af930ecdd564d5284f4ab4c741dca7068e6",
+    "site/public/examples/0.4/scene_check.rs": "4d887e25abba0c33b1b94cd83c68e396bb7cc913f4929339c892de085af78a33",
+    "site/public/examples/0.4/scene_scope.rs": "20a3bbc8fac64a60c192f8ad2da8170873b1eda3fee2ecfb293ab252c8fa22cf",
+    "site/public/examples/0.4/studio_rules.rs": "f21c850f506a1ed65c9baa1f443e9d04a3780ba5b546b60edb0068d2ee0fdc88"
+  }
+}

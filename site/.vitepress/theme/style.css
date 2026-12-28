@@ -41,6 +41,8 @@
   appearance: auto; margin-inline-start: 6px; background: var(--vp-c-bg-soft);
   padding: 6px 9px; border-radius: 7px; color: var(--vp-c-text-1); cursor: pointer;
 }
+.edition-note { flex-basis: 100%; line-height: 1.65 }
+.edition [role="status"] { padding-inline-start: 10px; border-inline-start: 2px solid var(--vp-c-brand-1) }
 .edition a, .landing :is(figcaption, .more) a { color: var(--vp-c-brand-1); font-weight: 600 }
 .edition .guides {
   display: flex; flex-basis: 100%; align-items: baseline; flex-wrap: wrap;

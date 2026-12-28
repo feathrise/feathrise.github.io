@@ -1,6 +1,6 @@
 # 用 Rust 接入 Feathrise SDK
 
-想先看到效果，可以从[键盘控制角色](./character.md)开始。只需安装一次 `gate.rs`，就能一边走进感应区，一边观察动画、计数和音效。没有图形环境时，可以直接做规则测试或存档练习。示例使用 [SDK 标签 0.4.0](https://github.com/feathrise/feathrise_runtime/tree/0.4.0)，配套 [编辑器 0.4.0-preview.1](/docs/0.4/)。
+想先看到效果，可以从[键盘控制角色](./character.md)开始。只需安装一次 `gate.rs`，就能一边走进感应区，一边观察动画、计数和音效。没有图形环境时，可以直接做规则测试或存档练习。示例使用 [SDK 标签 0.4.0](https://github.com/feathrise/feathrise_runtime/tree/0.4.0)，编辑器操作见[配套手册](../docs/0.4/)。
 
 | 我想做什么 | 会用到什么 |
 | --- | --- |
@@ -61,3 +61,13 @@ cargo run --locked
 | 为编辑器属性栏声明字段 | [自定义组件与字段类型](./generated/editor-components.md) |
 | 根据地点、变量和播放结果推进剧情 | [工程变量与触发规则](./generated/project-rules.md) · [剧情演出文件](./generated/cinematics.md) |
 | 给编辑器增加工具 | [开发原生插件](./generated/native-plugins.md) · [安装作者插件](./generated/author.md) |
+
+## 示例验证记录
+
+2026-12-28 在 Windows x86-64 上使用 [SDK 0.4.0 的固定提交](https://github.com/feathrise/feathrise_runtime/tree/b831cc3e1aae2ab135c68133fffba5f38199e383) 和上面的锁文件准备步骤复验。
+
+- 最小工程入口和示例通过 `cargo check --locked -p minimal_project --bin minimal_project --examples`，含界面绑定和音频替换片段。
+- 3 项规则测试通过。存档经独立进程写入和恢复，重复写入、工程标识错误、格式版本不兼容和损坏的 JSON 均被拒绝。
+- 2 项原生插件测试通过，生成的动态库可读取元数据，插件 ABI 主版本为 2。
+
+这轮检查未覆盖窗口交互、实际扬声器输出或安装插件后在编辑器内操作。

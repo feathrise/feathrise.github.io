@@ -1,3 +1,5 @@
+import sdk040 from './sdk/0.4.0/version.mjs'
+
 // 发行表只收录已发布的版本。开发手册独立维护，下载、SDK 和默认入口始终跟随最新发行版。
 export const github = 'https://github.com/feathrise'
 export const editor = github + '/feathrise'
@@ -12,7 +14,40 @@ export const current = releases[0]
 export const development = { id: 'next', bilingual: true }
 export const editions = [current, development, ...releases.slice(1)]
 export const editionLabel = (edition, en) => edition.tag ?? (en ? 'Development' : '开发版')
-export const sdk = { tag: '0.4.0', sha: 'b831cc3e1aae2ab135c68133fffba5f38199e383' }
+// 编辑器版本号与 SDK 标签独立。开发版未验证新 SDK 时，明确复用上次验证的快照。
+export const sdkReleases = [sdk040]
+export const sdk = sdkReleases[0]
+export const sdkEditions = [
+  ...sdkReleases.map(release=>({id:release.tag,tag:release.tag,editorId:release.editorId,release})),
+  {id:'next',editorId:'next',release:sdk}
+]
+// 教程按文章声明适用版本。相同目录共用一份双语正文，操作不兼容时再指定其他目录。
+const liftVersions = { '0.4':'site', next:'site' }
+export const tutorials = [
+  {slug:'index',cn:'制作一座升降台',en:'Build a working lift',minutes:15,sources:liftVersions},
+  {slug:'cinematic',cn:'制作第一段演出',en:'Direct a cinematic',minutes:10,sources:liftVersions}
+]
+export const tutorialsFor = id=>tutorials.filter(t=>Object.hasOwn(t.sources,id))
+export const tutorialEditions = editions.filter(e=>tutorialsFor(e.id).length)
+const sections = { docs:editions, tutorials:tutorialEditions, api:sdkEditions }
+
+// 根据当前页面得到同一语言下的配套入口。旧网址等价于默认版本，老手册不猜配套关系。
+export function pageVersions(path) {
+  const en = path.startsWith('en/')
+  const prefix = en ? '/en/' : '/'
+  const [section, ...parts] = path.replace(/^en\//,'').replace(/\.(?:md|html)$/,'').split('/')
+  const options = Object.hasOwn(sections,section) ? sections[section] : []
+  const explicit = options.find(r=>r.id===parts[0])
+  const selected = explicit ?? (section==='docs' ? undefined : options[0])
+  if (explicit) parts.shift()
+  const slug = parts.join('/') || 'index'
+  const manual = section==='api' ? editions.find(r=>r.id===selected.editorId) : selected ?? current
+  const api = section==='api' ? selected : sdkEditions.find(r=>manual.sdk ? r.tag===manual.sdk : r.editorId===manual.id)
+  const lessons = tutorialEditions.find(r=>r.id===manual.id)
+  const ids = {docs:manual.id,api:api?.id,tutorials:lessons?.id}
+  const href = (key,id=ids[key])=>prefix+key+'/'+(id ? id+'/' : '')
+  return {en,section,options,selected,slug,manual,api,lessons,ids,href,alias:!!selected && !explicit}
+}
 export const installer = 'feathrise-v' + current.tag + '-windows-x86_64.exe'
 export const checksum = 'b2a234b873c74149d330570666c5d7f53ed65ae08832275d909833da5612196d'
 
@@ -35,30 +70,6 @@ export const chapters = [
   ['export','交付工程和视频','Deliver a Project or Video'],
   ['shortcuts','快捷键速查','Shortcut Reference'],
   ['config','配置与文件位置','Configuration and File Locations']
-]
-
-// 代码指南与手册共用主题对应关系。最后一列列出可直接跳转到该指南的手册章节。
-export const apiGuides = [
-  ['scenes','场景管理与启动检查','Manage scenes and check startup',['scene','projects']],
-  ['character','用键盘控制角色','Move a character with the keyboard',['character']],
-  ['collision','检测角色进入感应区','Detect entry into a sensor',['interaction']],
-  ['animation','播放动画与切换角色状态','Play animations and switch character states',['animation','character']],
-  ['ui','显示计数与绑定界面','Display a counter and bind a UI',['ui']],
-  ['audio','触发一次性音效','Play a one-shot sound',['interaction','files']],
-  ['gameplay','用按键触发演出','Trigger a cinematic from code',['rules','cinematics']],
-  ['placements','读取每个宝箱的场景数据','Read data from each chest',['scene']],
-  ['testing','无窗口测试变量与触发规则','Test variables and rules without a window',['interaction','rules']],
-  ['saves','保存与恢复游戏进度','Save and restore game progress',['rules','config']],
-  ['plugins','开发原生作者插件','Build a native editor plugin',['projects']],
-  ['reference','Rust API 速查','Rust API reference',['projects','config']]
-]
-export const references = [
-  ['quickstart','运行 SDK 示例','SDK examples'],
-  ['editor-components','工程自定义组件','Editor components'],
-  ['project-rules','工程变量与触发','Variables and triggers'],
-  ['cinematics','剧情演出','Cinematics'],
-  ['native-plugins','原生插件开发','Native plugins'],
-  ['author','编辑器作者插件','Authoring plugins']
 ]
 
 export function slugify(title) {

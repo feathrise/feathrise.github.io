@@ -2,7 +2,7 @@
 
 Make a cube rise as you approach and return when you leave. The free camera in an empty project can trigger it, so you can test the whole scene before adding a character.
 
-[Download the preview](/en/download/) and check the build environment from the build menu. Cargo needs an internet connection the first time it fetches dependencies.
+Check your build environment from the Build menu. Start with an [empty project](/en/docs/0.4/projects.md#run-your-first-scene). The SDK source archive above is optional. Cargo needs an internet connection the first time it fetches dependencies.
 
 ## Shape the platform
 

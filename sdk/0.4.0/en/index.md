@@ -1,6 +1,6 @@
 # Use Feathrise SDK from Rust
 
-For a playable example, start with [keyboard controls](./character.md). Install `gate.rs` once, then walk into the sensor to trigger an animation, update a counter and play a sound. Without a graphics environment, start with the rule tests or save exercise. These guides use [SDK tag 0.4.0](https://github.com/feathrise/feathrise_runtime/tree/0.4.0) with [editor 0.4.0-preview.1](/en/docs/0.4/).
+For a hands-on example, start with [keyboard controls](./character.md). Install `gate.rs` once, then walk into the sensor to trigger an animation, update a counter and play a sound. Without a graphics environment, start with the rule tests or save exercise. These guides use [SDK tag 0.4.0](https://github.com/feathrise/feathrise_runtime/tree/0.4.0). For editor instructions, see the [companion manual](../docs/0.4/).
 
 | Task | APIs used |
 | --- | --- |
@@ -61,3 +61,13 @@ Open [examples/minimal_project/src/main.rs](https://github.com/feathrise/feathri
 | Expose gameplay fields in the Inspector | [Custom components and field types](./generated/editor-components.md) |
 | Advance a story using locations, variables and playback results | [Variables and triggers](./generated/project-rules.md) · [Cinematic files](./generated/cinematics.md) |
 | Extend the editor | [Build a native plugin](./generated/native-plugins.md) · [Install an authoring plugin](./generated/author.md) |
+
+## Example verification
+
+On 2026-12-28 we checked the [pinned SDK 0.4.0 source](https://github.com/feathrise/feathrise_runtime/tree/b831cc3e1aae2ab135c68133fffba5f38199e383) on Windows x86-64 after preparing the lockfile as described above.
+
+- The minimal project and its examples passed `cargo check --locked -p minimal_project --bin minimal_project --examples`, including the UI binding and audio substitutions.
+- Three rule tests passed. Separate processes saved and restored a slot. The example rejected an overwrite, a mismatched project ID, an incompatible format version and malformed JSON.
+- Two native plugin tests passed. The metadata reader identified ABI major version 2 in the built DLL.
+
+These checks did not cover window interaction, speaker output or use of the installed plugin inside the editor.

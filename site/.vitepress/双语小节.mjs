@@ -10,8 +10,9 @@ function sections(tokens) {
 export function configureSections(md) {
   md.core.ruler.before('inline', 'manual-sections', state => {
     const { relativePath = '', path } = state.env
-    const match = relativePath.match(/^(en\/)?(docs\/[^/]+\/[^/]+\.md|api\/[^/]+\.md)$/)
-    if (!match) return
+    const match = relativePath.match(/^(en\/)?(docs\/[^/]+\/[^/]+\.md|(?:api|tutorials)\/(?:[^/]+\/)?[^/]+\.md)$/)
+    // 参考页的英文导读与中文原文结构不同，不按标题序号推断对应关系。
+    if (!match || match[2].includes('/generated/')) return
     const peer = path.slice(0, -relativePath.length) + (match[1] ? '' : 'en/') + match[2]
     const tokens = []
     md.block.parse(readFileSync(peer, 'utf8').replaceAll('\r\n','\n'), md, { path: peer }, tokens)
