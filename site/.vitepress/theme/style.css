@@ -33,6 +33,10 @@
   padding: 6px 9px; border-radius: 7px; color: var(--vp-c-text-1); cursor: pointer;
 }
 .edition a, .landing :is(figcaption, .more) a { color: var(--vp-c-brand-1); font-weight: 600 }
+.edition .guides {
+  display: flex; flex-basis: 100%; align-items: baseline; flex-wrap: wrap;
+  gap: 4px 16px; line-height: 1.6; overflow-wrap: anywhere;
+}
 .edition a:hover, .landing :is(figcaption, .more) a:hover { text-decoration: underline }
 .landing .wrap { width: min(1160px, 88%); margin-inline: auto }
 .intro { isolation: isolate; position: relative; background: #0b1c1d; color: white; overflow: hidden }
@@ -84,6 +88,17 @@
 .paths h3 { font-size: 22px; line-height: 1.5; margin: 16px 0 6px; font-weight: 620 }
 .paths p { font-size: 15px; color: var(--vp-c-text-2); text-wrap: pretty }
 .more { text-align: center; margin-top: 36px }
+/* 手机端让方法签名和说明各占一行。保留两列表头供读屏使用。 */
+@media (max-width: 639px) {
+  .edition .guides { flex-direction: column }
+  .vp-doc[class*="_api_"] table:has(th:nth-child(2):last-child) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    tbody, tr, td { display: block }
+    tr { padding: 12px }
+    td { border: 0; padding: 0 }
+    td + td { margin-top: 6px }
+  }
+}
 @media (max-width: 800px) {
   .intro .wrap { padding-block: 54px 220px }
   .intro .landscape { left: 0; top: auto; height: 51%; object-position: center 61% }

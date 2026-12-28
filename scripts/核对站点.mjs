@@ -2,18 +2,48 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { load } from 'cheerio'
-import { editions, chapters, references, installer, checksum } from '../versions.mjs'
+import { apiGuides, current, development, editions, chapters, references, installer, checksum, sdk } from '../versions.mjs'
 
 const dist = 'site/.vitepress/dist'
 const domain = 'https://feathrise.github.io'
 const ids = new Map()
 const links = []
 const errors = new Set()
+// 片段名只用于定位显示的代码。下载始终指向未截取的原文件。
+function checkExamples($, file, md) {
+  const snippets = $('.vp-doc pre code').map((_,el)=>$(el).text().trim()).get()
+  for (const [,url,region] of md.matchAll(/^<<< @\/public(\/examples\/[^\s#]+)(?:#(\S+))?/gm)) {
+    const path = join(dist,url)
+    const sourceFile = join('site/public',url)
+    const bytes = existsSync(path) && readFileSync(path)
+    if (!bytes || !existsSync(sourceFile) || !bytes.equals(readFileSync(sourceFile))) {
+      errors.add(file + ' 下载文件缺失或与源码不同 ' + url)
+      continue
+    }
+    if (!$('.vp-doc a[download][href="' + url + '"]').length) errors.add(file + ' 缺少下载链接 ' + url)
+    let source = bytes.toString('utf8').replaceAll('\r\n','\n')
+    if (region) {
+      const lines = source.split('\n')
+      const start = lines.indexOf('// #region ' + region)
+      const end = lines.indexOf('// #endregion ' + region)
+      if (start < 0 || end <= start || lines.lastIndexOf(lines[start]) !== start || lines.lastIndexOf(lines[end]) !== end) {
+        errors.add(file + ' 示例区段缺失或重复 ' + url + '#' + region)
+        continue
+      }
+      source = lines.slice(start+1,end).join('\n')
+    }
+    if (!source.trim() || !snippets.includes(source.trim()))
+      errors.add(file + ' 渲染代码与示例不符 ' + url + (region ? '#' + region : ''))
+  }
+}
+
 for (const path of readdirSync(dist, {recursive: true})) {
   if (!path.endsWith('.html')) continue
   const file = '/' + path.replaceAll('\\','/')
   const $ = load(readFileSync(join(dist,path),'utf8'))
   const en = file.startsWith('/en/')
+  const api = en ? '/en/api/' : '/api/'
+  const title = $('.vp-doc h1').text().replace(/\u200b/g,'').trim()
   if ($('html').attr('lang') !== (en ? 'en' : 'zh-CN')) errors.add(file + ' 语言标识不符')
   if (file !== '/404.html' && !$('h1').length) errors.add(file + ' 无标题')
   const manual = file.match(/^\/(?:en\/)?docs\/([^/]+)\/([^/]+)\.html$/)
@@ -22,12 +52,30 @@ for (const path of readdirSync(dist, {recursive: true})) {
     const chapter = chapters.find(c => c[0] === name)
     if (!editions.some(r => r.id === version) || (name !== 'index' && !chapter))
       errors.add(file + ' 手册版本或章节尚未登记')
-    const title = $('.vp-doc h1').text().replace(/\u200b/g,'').trim()
     if (chapter && title !== chapter[en ? 2 : 1]) errors.add(file + ' 章标题与目录不一致 ' + title)
     if ($('.edition option').length !== editions.length) errors.add(file + ' 缺少版本选项')
+    const guides = $('.edition .guides')
+    const expected = [current.id,development.id].includes(version) ? apiGuides.filter(g=>g[3].includes(name)) : []
+    if (guides.find('a').length !== expected.length || expected.some(([slug])=>!guides.find('a[href="' + api + slug + '.html"]').length)
+      || (expected.length && !guides.text().includes('SDK ' + sdk.tag))) errors.add(file + ' SDK 指南入口与版本表不符')
   }
   if (file.endsWith('/download/index.html') && (!$('a[href$="' + installer + '"]').length ||
     !$('.vp-doc').text().includes(checksum))) errors.add(file + ' 下载信息不完整')
+  // 教程正文、复制按钮与下载链接需要给出同一份可用源码。
+  if (/^\/(?:en\/)?api\/[^/]+\.html$/.test(file)) {
+    const slug = file.slice(api.length,-5)
+    const guide = apiGuides.find(g=>g[0] === slug)
+    if (slug !== 'index' && guide?.[en ? 2 : 1] !== title) errors.add(file + ' 代码指南标题与目录不一致 ' + title)
+    if (slug === 'index' || slug === 'reference') {
+      const topics = new Set($('.vp-doc a[href]').toArray().map(a=>new URL($(a).attr('href'),domain + file).href))
+      for (const [id] of apiGuides) {
+        if (id !== slug && !topics.has(domain + api + id + '.html'))
+          errors.add(file + ' 缺少专题链接 ' + id)
+      }
+    }
+    const md = readFileSync('site' + file.replace(/\.html$/, '.md'), 'utf8')
+    checkExamples($,file,md)
+  }
   const headings = $('[id]').map((_,el)=>$(el).attr('id')).get()
   ids.set(file,new Set(headings))
   if (ids.get(file).size !== headings.length) errors.add(file + ' 存在重复 ID')
@@ -50,6 +98,9 @@ for (const release of editions) {
   for (const chapter of ['index', ...(release.bilingual ? chapters.map(c=>c[0]) : [])]) {
     if (!ids.has(root + chapter + '.html')) errors.add('缺少手册 ' + root + chapter)
   }
+}
+for (const [slug] of apiGuides) {
+  if (!ids.has('/api/' + slug + '.html')) errors.add('缺少代码指南 ' + slug)
 }
 for (const [slug] of references) {
   if (!ids.has('/api/generated/' + slug + '.html')) errors.add('缺少参考 ' + slug)

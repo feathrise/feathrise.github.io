@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "variables": {
+    "studio_enabled": { "default": false },
+    "studio_watched": { "default": false }
+  },
+  "rules": [
+    {
+      "id": "start_studio",
+      "when": { "changed": "studio_enabled", "from": false, "to": true },
+      "actions": [{ "request": "cinematic.play", "target": "minimal.studio" }]
+    },
+    {
+      "id": "replay_studio",
+      "when": { "event": "guide.replay", "target": "studio" },
+      "if": [{ "variable": "studio_enabled", "equals": true }],
+      "actions": [{ "request": "cinematic.play", "target": "minimal.studio" }]
+    },
+    {
+      "id": "remember_studio",
+      "when": { "event": "cinematic.finished", "target": "minimal.studio" },
+      "actions": [{ "set": "studio_watched", "value": true }]
+    }
+  ]
+}

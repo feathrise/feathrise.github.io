@@ -10,11 +10,11 @@ function sections(tokens) {
 export function configureSections(md) {
   md.core.ruler.before('inline', 'manual-sections', state => {
     const { relativePath = '', path } = state.env
-    const match = relativePath.match(/^(en\/)?(docs\/[^/]+\/[^/]+\.md)$/)
+    const match = relativePath.match(/^(en\/)?(docs\/[^/]+\/[^/]+\.md|api\/[^/]+\.md)$/)
     if (!match) return
     const peer = path.slice(0, -relativePath.length) + (match[1] ? '' : 'en/') + match[2]
     const tokens = []
-    md.block.parse(readFileSync(peer, 'utf8').replaceAll('\r\n','\n'), md, {}, tokens)
+    md.block.parse(readFileSync(peer, 'utf8').replaceAll('\r\n','\n'), md, { path: peer }, tokens)
     const headings = sections(state.tokens)
     const other = sections(tokens)
     if (headings.length !== other.length) throw Error('双语小节数不符 ' + relativePath)
