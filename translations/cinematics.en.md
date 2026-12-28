@@ -18,4 +18,4 @@ The SDK director handles requests, subtitles and variable updates. Games that ow
 
 ## Export a movie
 
-The editor launches the game with `FEATHRISE_CINEMATIC_EXPORT_JOB` set. The SDK checks the project, asset location and saved content before capturing frames. A Yarn integration supplies `MovieYarnProvider` and resolves dialogue using a private copy of the variables. Disable autosaves and other player-facing persistence in export mode.
+The editor runs the project with `FEATHRISE_CINEMATIC_EXPORT_JOB` set. The SDK checks the project, asset location and saved content before capturing frames. A Yarn integration supplies `MovieYarnProvider` and resolves dialogue using a private copy of the variables. Disable autosaves and other writes to user data in export mode.

@@ -4,7 +4,7 @@ Follow the [setup guide](/en/api/) to check out tag `0.4.0` and verify `Cargo.lo
 
 | Directory | Who creates the Bevy App? |
 | --- | --- |
-| `examples/minimal_project` | `feathrise_runtime::run` sets up the window and registers your game plugin. Use this for editor-managed project preview. |
+| `examples/minimal_project` | `feathrise_runtime::run` sets up the window and registers your project plugin. Use this for editor-managed project preview. |
 | `examples/minimal_project_plugin` | The host calls `prepare_project`, configures the window and adds `ProjectRuntimePlugin`. The host controls presentation mode. |
 
 Both examples display a rotating cube. Press Space to pause or resume, or Esc to quit. The sample creates a `PrimarySceneView` in an empty scene. When loading an existing scene, initialize its primary camera to avoid a second camera on the same window.

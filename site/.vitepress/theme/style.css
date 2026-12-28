@@ -17,6 +17,15 @@
   --vp-c-divider: #2a3738;
 }
 .VPNavBarTitle .logo { height: 30px; width: 30px; object-fit: contain }
+/* 当前栏目始终带下划线。悬停只给文字加底色，避免看起来同时选中两个入口。 */
+.VPNavBarMenuLink.active span { text-decoration: underline 2px; text-underline-offset: 0.45em }
+.VPNavBarMenu .VPNavBarMenuLink:not(.active):hover { color: var(--vp-c-text-1) }
+.VPNavBarMenuLink:not(.active):hover span {
+  line-height: 1.5; background: var(--vp-c-brand-soft); border-radius: 4px;
+  box-shadow: 0 0 0 5px var(--vp-c-brand-soft);
+}
+.VPSidebarItem.level-1.is-active > .item > .indicator { left: -12px; background: var(--vp-c-brand-1) }
+.VPSidebarItem.is-link:not(.is-active) > .item > .link:hover { --vp-c-brand-1: var(--vp-c-text-1) }
 .VPDoc .vp-doc { line-height: 1.85 }
 .vp-doc h1 { line-height: 1.4; text-wrap: balance }
 .vp-doc table { font-size: 15px }

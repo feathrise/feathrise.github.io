@@ -8,19 +8,13 @@ function theme(en) {
   const doc = root + '/docs/' + current.id + '/'
   const tr = (cn, us) => en ? us : cn
   const versions = editions.map(r => ({text:editionLabel(r,en),link:root+'/docs/'+r.id+'/'}))
-  const links = {
-    manual: {text:tr('使用手册','Manual'),link:doc,activeMatch:'^'+root+'/docs/'},
-    tutorials: {text:tr('实战教程','Tutorials'),link:root+'/tutorials/'},
-    sdk: {text:'SDK',link:root+'/api/'},
-    download: {text:tr('下载','Download'),link:root+'/download/'}
-  }
-  // 不同版本共享导航结构，每一章均留在当前语言和版本内。
+  // VitePress 按侧栏顺序生成上一页和下一页。这里仅列本版章节，版本切换留在版本栏。
   function manualSidebar(base) {
     const group = (text, from, end) => ({
       text, items: chapters.slice(from, end).map(([slug, cn, us]) => ({text:tr(cn, us), link:base+slug+'.html'}))
     })
     return [
-      {text:tr('从这里开始','Get started'), items:[{text:tr('手册目录','Contents'),link:base},links.tutorials,{text:tr('所有版本','All versions'),link:root+'/docs/'}]},
+      {text:tr('从这里开始','Get started'), items:[{text:tr('手册目录','Contents'),link:base}]},
       group(tr('工程与场景','Projects & scenes'),0,6),
       group(tr('模型与动画','Models & animation'),6,10),
       group(tr('交互与演出','Gameplay & cinematics'),10,14),
@@ -33,14 +27,20 @@ function theme(en) {
     sidebars[base] = manualSidebar(base)
   }
   return {
-    nav:[{text:tr('首页','Home'),link:root+'/',activeMatch:'^'+root+'/$'},...Object.values(links)],
+    nav:[
+      {text:tr('首页','Home'),link:root+'/',activeMatch:'^'+root+'/$'},
+      {text:tr('使用手册','Manual'),link:doc,activeMatch:'^'+root+'/docs/'},
+      {text:tr('实战教程','Tutorials'),link:root+'/tutorials/',activeMatch:'^'+root+'/tutorials/'},
+      {text:'SDK',link:root+'/api/',activeMatch:'^'+root+'/api/'},
+      {text:tr('下载','Download'),link:root+'/download/'}
+    ],
     sidebar:{
       [root+'/docs/']:[{text:tr('各版本手册','Editions'), items:versions}],
       ...sidebars,
       [root+'/tutorials/']:[{ text:tr('第一个交互场景','Your first interactive scene'), items:[
         {text:tr('制作一座升降台','Build a working lift'), link:root+'/tutorials/'},
         {text:tr('制作第一段演出','Direct a cinematic'), link:root+'/tutorials/cinematic.html'}
-      ]},...sidebars[doc].slice(1)],
+      ]}],
       [root+'/api/']:[{text:'Feathrise SDK',items:[
         {text:tr('接入指南','Overview'),link:root+'/api/'},
         ...apiGuides.map(([id,cn,us])=>({text:tr(cn,us),link:root+'/api/'+id+'.html'}))
@@ -80,7 +80,27 @@ export default defineConfig({
     root:{label:'简体中文',lang:'zh-CN',themeConfig:theme(false)},
     en:{label:'English',lang:'en',description:'An open-source 3D editor built on Bevy',themeConfig:theme(true)}
   },
-  markdown:{anchor:{slugify},config:configureSections},
+  // 归档和外部参考保留原始文件。仅对固定版本的展示用语做校正，正文和本地搜索共用。
+  markdown:{anchor:{slugify},config(md) {
+    configureSections(md)
+    md.core.ruler.before('block','project-terms',state=>{
+      const path = state.env.relativePath
+      if (path === 'docs/0.4/scene.md')
+        state.src = state.src.replace('在工程中试玩并验证两个宝箱。','运行工程，分别检查两个宝箱的金币数量。')
+      if (path === 'en/docs/0.4/scene.md')
+        state.src = state.src.replace('Playtest both chests.','Run the project and check the coin count for each chest.')
+      if (path === 'api/generated/author.md')
+        state.src = state.src.replace('从工程选中文件创建文档及确认试玩','从所选文件创建文档并确认运行工程')
+          .replace('用户已选择试玩后','用户选择运行工程后')
+    })
+  }},
+  // 版本列表和早期单页手册没有相邻章节，避免把切换版本当作翻页。
+  transformPageData(page) {
+    const manual = page.relativePath.match(/^(?:en\/)?docs\/(?:([^/]+)\/)?index\.md$/)
+    if (manual && !editions.some(r=>r.id===manual[1] && r.bilingual)) {
+      page.frontmatter.prev = page.frontmatter.next = false
+    }
+  },
   themeConfig:{
     logo:'/feathrise.png',socialLinks:[{icon:'github',link:editor}],
     search:{provider:'local',options:{miniSearch:{options:{tokenize},searchOptions:{fuzzy:false,prefix:true,filter:filterEdition}},
