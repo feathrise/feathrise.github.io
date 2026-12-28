@@ -20,7 +20,7 @@ const selected = computed(() => views.value[active.value])
 const cards = computed(() => [
   [tr('实战教程','Tutorial'), tr('从一个立方体开始','Start with a cube'), tr('画出触发区域，走近平台，看它升起。','Draw a trigger and watch the platform rise as you approach.'),root.value+'/tutorials/'],
   [tr('使用手册','Manual'),tr('让角色动起来','Animate a character'),tr('创建人形，校正骨骼，检查蒙皮权重。','Create a humanoid, adjust the rig and check skin weights.'),manual.value+'character.html'],
-  ['Feathrise SDK',tr('用 Rust 接入玩法','Build with Rust'),tr('运行示例工程，把自己的插件装入 Bevy。','Run a sample project and add your own plugin to Bevy.'),root.value+'/api/']
+  ['Feathrise SDK',tr('用 Rust 扩展工程','Extend your project with Rust'),tr('运行示例工程，把自己的插件装入 Bevy。','Run a sample project and add your own plugin to Bevy.'),root.value+'/api/']
 ])
 </script>
 
@@ -34,7 +34,7 @@ const cards = computed(() => [
         </a>
         <h1>Feathrise</h1>
         <p class="tagline">{{ tr('羽立 · 基于 Bevy 的开源 3D 编辑器','An open-source 3D editor built on Bevy') }}</p>
-        <p class="lead">{{ tr('在同一个工作台里搭建场景、编辑模型、制作动画，再用自己的 Rust 工程试玩。','Build scenes, edit models and animate objects in one workspace. Playtest in your own Rust project.') }}</p>
+        <p class="lead">{{ tr('在同一个工作台里搭建场景、编辑模型、制作动画，直接运行自己的 Rust 工程。','Build scenes, edit models, create animations, and run your own Rust project in one workspace.') }}</p>
         <div class="actions">
           <a class="primary" :href="root+'/download/'">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>

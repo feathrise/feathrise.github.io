@@ -35,6 +35,7 @@ function change(event){
         <option v-for="r in editions" :key="r.id" :value="r.id">{{ editionLabel(r,en) }}</option>
       </select>
     </label>
+    <a v-if="edition.tag" :href="(en?'/en':'')+'/docs/'">{{ en ? 'All versions' : '所有版本' }}</a>
     <a v-if="edition.tag" :href="editor+'/releases/tag/'+edition.tag">{{ en ? 'Release notes' : '发行说明' }} ↗</a>
     <a v-else :href="(en?'/en':'')+'/docs/'">{{ en ? 'Unreleased · Browse releases' : '尚未发布 · 查看发行版' }} →</a>
     <nav v-if="guides.length" class="guides" :aria-label="en ? 'SDK examples' : 'SDK 示例'">

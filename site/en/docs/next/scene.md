@@ -56,7 +56,7 @@ Two chests can share a GLB and award different amounts of gold. Register the che
 
 1. In **Scene Tree**, select just the first chest's placement root. Under **Inspector → Custom Components**, add the chest component, enter `10` coins, and apply the fields.
 2. Select the second chest, add the same component, enter `50`, and apply. Save the scene and reselect each chest to verify its values. Adding, removing, and applying fields all support undo.
-3. Playtest both chests. Asset fields store project paths. Object fields store placement IDs from the same scene. Project code loads assets, resolves the IDs, and handles the reward.
+3. Run the project and check the coin count for each chest. Asset fields store project paths. Object fields store placement IDs from the same scene. Project code loads assets, resolves the IDs, and handles the reward.
 
 Switching to Editor 3D or disconnecting clears the field descriptions supplied by the project. Saved values stay in the scene. Rebuild and reconnect the project process after changing a Rust registration or field definition.
 

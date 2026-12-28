@@ -18,4 +18,4 @@ The reader inspects the file statically. [Install the plugin](./author.md) in th
 
 Provide a single DLL, SO or DYLIB per platform. This scene host uses ABI major version 2. Document the compatible host version. Create and destroy sessions within the plugin and borrow response bytes only for the callback. Keep Rust containers, traits and Bevy references inside their own binaries.
 
-Enable `blob-io` for bounded background transfer of immutable files. Authoring plugins run in the editor process. Declare any separate game runtime dependencies in the project.
+Enable `blob-io` for bounded background transfer of immutable files. Authoring plugins run in the editor process. Declare any separate runtime dependencies in the project.

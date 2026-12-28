@@ -47,6 +47,20 @@ for (const path of readdirSync(dist, {recursive: true})) {
   if ($('html').attr('lang') !== (en ? 'en' : 'zh-CN')) errors.add(file + ' 语言标识不符')
   if (file !== '/404.html' && !$('h1').length) errors.add(file + ' 无标题')
   const manual = file.match(/^\/(?:en\/)?docs\/([^/]+)\/([^/]+)\.html$/)
+  // 正文可以跨栏目引用。左侧目录和上下页要留在当前语言、栏目及分章版本。
+  const section = file.match(/^\/(?:en\/)?(?:docs|tutorials|api)\//)?.[0]
+  if (section) {
+    const active = $('.VPNavBarMenuLink.active')
+    if (active.length !== 1 || !active.attr('href')?.startsWith(section)) errors.add(file + ' 顶部栏目选中状态不符')
+    const prefix = manual && editions.some(r=>r.id===manual[1] && r.bilingual) ? section + manual[1] + '/' : section
+    const sidebar = $('.VPSidebar a[href]')
+    if (!sidebar.length) errors.add(file + ' 缺少章节目录')
+    sidebar.add('.pager-link[href]').each((_,el)=>{
+      const href = $(el).attr('href')
+      if (!href.startsWith(prefix)) errors.add(file + ' 章节导航越界 ' + href)
+    })
+  }
+  if (/试玩|\bplaytest\b/i.test($('#app').text())) errors.add(file + ' 请使用运行工程的表述')
   if (manual) {
     const [, version, name] = manual
     const chapter = chapters.find(c => c[0] === name)
