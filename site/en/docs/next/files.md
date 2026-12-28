@@ -31,6 +31,15 @@ File size covers the selected file alone. External images and buffers are separa
 
 You can rename nodes, joints, skins, animations, materials, textures, images, and cameras. Shared resources, joint bindings, and animation targets keep their identities. Check scripts and other external references that look up joints or sockets by name. To rename a file on disk, use **Files** and review the affected references.
 
+## Duplicate Several Animations in One GLB
+
+Select a clip in the content tree of an open GLB tab. Use **Ctrl** to add clips or **Shift** to select a range. Wait for the selection to update, then click **Duplicate Selected Clips** in the properties panel. If the button is missing, check for groups or other items in the selection.
+
+- The editor appends copies to the draft in file order, preserving events and read-only tracks. It adds the suffix `副本` (copy) even in English. If `Slash 副本` already exists, duplicating `Slash` creates `Slash 副本 2`.
+- Click **Cancel Duplication** or press `Esc` to stop. While you’re composing text, your input method handles `Esc` and duplication continues. A cancellation or failure leaves no partial copies.
+- Once the task ends, address any reported problem and click **Retry Duplication** if the draft and selection are unchanged. If you reloaded the file or changed the selection, select the clips again and start a new duplication.
+- Undo or redo affects the entire batch. Play the copies to check them, then save to update the current file.
+
 ## Find References and Repair Missing Assets
 
 1. **Check uses before moving.** Right-click one asset and choose **View References** (查看引用). The central **Asset References** tab lists files that refer to it directly. Click a text result to jump to it. The query finds direct paths in scene placements, animation controllers, configuration files, and project Rust sources. Check dynamically constructed paths and internal model dependencies separately before deleting an asset.
