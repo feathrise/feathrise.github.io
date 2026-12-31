@@ -69,6 +69,14 @@ In the **Project 3D** preview window, use the floating toolbar to show mesh tria
 
 To cancel a **Project 3D** startup build, click **Stop** or switch back to **Editor 3D**. Continue editing once the background task exits. Your draft is preserved. Select **Project 3D** again to restart the build. To cancel a standalone launch while **Editor 3D** is preparing it, click **■ Stop**.
 
+### If the game or editor quits unexpectedly
+
+If only the standalone game launched from **Editor 3D** quits, keep the editor open. Check the scene, standalone GLB, and text tabs for your unsaved changes. Before saving what you want to keep, check whether anyone else has changed the files on disk.
+
+If the editor also quit, check the files on disk when you reopen the project. Don't rely on reopening the project to recover unsaved changes. Preserve any newer content written by an external tool.
+
+If a scene save was interrupted, copy the project directory first. Check the scene manifest, `scene.glb`, and each source GLB you edited. One file may have been updated while others still contain older data. Keep any temporary files and backups alongside them until you can verify their origin and contents.
+
 ## Build Options and Logs
 
 In the top bar, select **Debug** or **Release** and choose **Cargo** or **DX**. Opening, saving, or running an existing project preserves its dependencies, entry point, and controllers.
