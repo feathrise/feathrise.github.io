@@ -59,7 +59,9 @@ The start page lets you manage global plugins. In an open project, switch scopes
 | The saved project | Choose **Editor 3D → Run**. | A separate process reads the project and startup scene from disk. |
 | The current scene draft | Switch to **Project 3D**, wait for the project to be ready, and click **Preview**. | The running project uses the scene draft at the start of preview, including confirmed but unsaved changes to built-in meshes and GLBs edited through the scene. |
 
-`F12` runs or previews according to the current mode. Preview opens in its own window. You can keep editing while it runs. Click **Return** to synchronize changes made during preview with the running project. **Preview and Return leave your changes unsaved.** If you edited a GLB in a separate file tab, save that file before using the updated model in a scene.
+`F12` runs or previews according to the current mode. Preview opens in its own window. You can keep editing while it runs. The status bar shows **Preview matches scene draft** only when the project confirms that it has applied the draft.
+
+Suppose a roof is gray on disk. Change it to cyan and start Preview. The roof appears cyan in the game. If you now change it to red in the editor, the status bar shows **Preview again to apply edits**. Use the first button on the preview toolbar to return, then start Preview again to see the red roof. **Preview and Return leave your changes unsaved.** Run and Export still use the gray roof until you save. To ship the red roof, [check which files will be saved](./shortcuts.md#check-which-files-will-be-saved) and save your edits. If you edited a GLB in a separate tab, save it before using the updated model in a scene. Preview reads scene animations from the saved scene GLB. After editing an animation, save the scene and start Preview again.
 
 In the **Project 3D** preview window, use the floating toolbar to show mesh triangles (显示网格) and collision shapes (显示碰撞网格). For example, stand beside a staircase and check that its colliders line up with the steps. Click either button again to hide that overlay. Click **Return** (返回) to resume editing.
 

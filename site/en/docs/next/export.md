@@ -2,7 +2,7 @@
 
 ## Export a Project
 
-1. Save the scenes, models, and source files you want to distribute. On Windows, open **Project → Export Project…**. Export reads saved project content and leaves unsaved drafts in the editor.
+1. Open **Details → Save files** on the status bar to [check and save](./shortcuts.md#check-which-files-will-be-saved) the scenes, models, and source files you want to distribute. On Windows, open **Project → Export Project…**. The export dialog reminds you that it reads saved project content. Unsaved edits stay in the editor even if you have previewed them.
 2. Choose the output location. The default is `output/` under the project root. **Export settings are independent of the preview settings in the top bar.** The first export defaults to external assets, Release, Cargo, and the project's default features. Later exports restore the last choices for that project.
 3. Choose how to package assets, check the build profile and features, and click **Start Export**. Open the new `<project-name>-<version>-build-<number>/` directory and run the program to check the result.
 
