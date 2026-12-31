@@ -98,7 +98,7 @@ In **Project Log**, press `Ctrl+F` or click **Find**. Enter `warning` or a crate
 ## Build and Apply Code Changes
 
 1. Enable **Auto-build** in the build menu. It defaults to off and is remembered per project. Starting with the next source save, the status bar shows build progress. Saving project source files in an external editor works too.
-2. Click **Code** in the status bar to open **Code Diagnostics**, then click an error to jump to its file, line, and column. Diagnostics refer to the saved version. Check nearby code if your draft has changed since then. A failed build leaves the running version in place.
+2. Open **Issues** in the status bar. Click a compiler error to jump to its file, line, and column. If there is no line number, click the diagnostic to read the original message. Diagnostics refer to the saved version. Check nearby code if your draft has changed since then. A failed build leaves the running version in place.
 3. A successful full build waits for your confirmation. Click **Apply and Restart** in **Editor 3D** or **Apply and Restart Preview** in **Project 3D**. Scene drafts and undo history survive the restart. The game starts over.
 
 For a **Project 3D** session that supports function patches, select Debug and DX. In the empty project, change only the number returned by `walk_speed` or `run_speed` in `src/controller.rs`. Both functions are registered in `Cargo.toml`. If preview is running, click **Return** first. When **Apply Hot Reload** appears, click it. Preview again and check the new speed from your previous position. Expect a full build and restart for changes to signatures, system registration, dependencies, or build features.
