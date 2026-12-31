@@ -50,6 +50,16 @@ If a GLB or glTF uses separate images or `.bin` files, check those files before 
 
 Resolve unsaved changes in affected scenes and documents first. If the original file, replacement, or references change during review, run the query again before confirming.
 
+## Locate an Issue in Its Source File
+
+Open **Issues** in the status bar and choose **Check References**. If two courtyards use the same missing gate model, you will see one group. Select it and use **Previous** and **Next** to review each scene, placement, and field.
+
+Choose **Locate** to select the placement in the current scene. For another scene, the editor opens its main GLB file and selects the node that stores the reference. You can inspect the source even if the missing model prevents the scene from loading. If there is no exact target, check the source file and original message in the details.
+
+Restore the model or fix its references in the original tool. Save your changes and check again. Review any partial results or items marked **Recheck needed**. Opening Issues leaves your files untouched.
+
+Issues also shows save errors, compiler diagnostics, and unresolved issues for each GLB you checked. If a save fails, compare the document with the file on disk before retrying in the original tool. While a health check is current, you can locate the affected resource or choose **Recheck GLB**. After changing files or selections, return to the relevant GLB and run its health check again. Checking a different model leaves the first model’s issues in the list.
+
 ## Edit Text and Replace Across Files
 
 Open a text, Markdown, JSON, or source file in a central tab. Preview and editing share a draft. Click or drag in the code minimap to jump to a section. For JSON, use **Format** to tidy the document and **Go to Error** to find a parse failure.
