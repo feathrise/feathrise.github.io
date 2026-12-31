@@ -209,6 +209,16 @@ Open **Material Nodes**. Switch nodes with **Previous** and **Next**. Choose a c
 
 Click **Bake** to create a material and assign it to the selected faces. After saving, select that material and click **Load** to edit the nodes again. **Loading another node setup or leaving mesh edit mode discards unbaked changes.** Painting directly on a baked texture removes the node setup because it no longer describes the image. Undo the stroke to restore it.
 
+## Make One Placement Unique
+
+Suppose the east, west, and south gates all use one GLB. To edit just the east gate, select its whole placement in the scene tree. In Properties, choose **View References** to find project files that refer to the model directly. Paths generated at runtime may be missing from the results.
+
+1. Choose **Make Unique**. Check the original path and the proposed filename in the same folder. Use **Previous** and **Next** to review placements in this scene draft and files that will stay shared.
+2. Choose **Use New Copy**. Only the east gate switches to the copy. External images, buffers, and animation controllers still point to the same files. Check who uses them before editing those files.
+3. Check the new path on the east gate, then edit the model and save the scene. Undo restores the previous reference and leaves the new file on disk.
+
+Cancel before confirming to leave the folder unchanged. If you cancel after confirming or a binding check fails, the east gate keeps its original reference. If the copy was already written, its path appears in Properties. Resolve any unsaved model changes before trying again.
+
 ## Edit a Mesh in Blender
 
 Install Blender, then choose how to open the model based on what you want to change. Feathrise loads its bundled exporter for the current Blender session. No manual plugin installation is required.
