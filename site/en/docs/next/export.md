@@ -12,7 +12,9 @@
 | Embed in executable (嵌入程序) | The executable contains the assets. There is no separate asset folder. Requires the SDK's `embedded_assets` feature. |
 | Incremental PAK (PAK 增量资产包) | The first export creates a base pack. For the same output location, project name, and version, a valid previous PAK build lets the exporter write only new or modified files into a patch pack. It copies forward the older packs still in use. Requires the SDK's `asset_pak` feature. |
 
-All three modes check models used by published scenes and the selected startup scene. If export reports a missing model, image or `.bin` file, check the path in the message. Keep linked files under the same registered asset root as the model and use relative paths. Save the corrected references and export again.
+All three modes check published scenes, the selected startup scene, and the subscenes and models they use. If an animation target has no scene path, open the GLB named in the message, check the object, save, and export again. Resolve any invalid node, sampler, or resource references first. Export leaves the source files unchanged.
+
+If export reports a missing model, image or `.bin` file, check the path in the message. Keep linked files under the same registered asset root as the model and use relative paths. Save the corrected references and export again.
 
 **Distribute the entire directory from the current build.** PAK patches depend on the index and base pack in that directory. PAK files are uncompressed and unencrypted. At startup, games with embedded or PAK assets validate and unpack the assets. The system temporary directory must be writable and have enough free space. Canceling or failing a check preserves earlier valid builds.
 

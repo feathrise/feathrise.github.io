@@ -42,6 +42,10 @@ To set dimensions before placement, choose a cube or plane under **Mesh**. Enter
 
 Use folders in **Scenes** to organize scenes. Before deleting a scene, resolve drafts and close its tab. Remove incoming subscene or portal references first. Check the name and ID in the confirmation dialog. **Move to Trash** keeps the private directory under `scenes/.trash/` in the asset root. **Delete Permanently** removes the scene's private files.
 
+Before deleting a placement, check its transform tracks on the timeline. If saving reports a link from an animation, a skeleton, or another scene, undo the deletion or resolve those links before saving. Deleting a placement also removes its own material keys. Temporarily detached objects stay in the file.
+
+An older animation may still target a detached object. When the original hierarchy is unambiguous, saving retains it in a separate, non-default scene, usually named `Feathrise · Detached`. You may see this scene in Blender. Keep it so the animation can find its target. It adds no placements to the active map. If a node is missing or two animation paths conflict, keep the original file and recover the object from a known good version or correct the binding.
+
 ## Add a GLB to the Scene Tree
 
 Right-click empty space or a top-level folder in **Scene Tree**, then click **Choose Existing GLB**. Select a model in the project and confirm. The editor adds the entire first scene in the file (`Scene0`) at that level of the tree. Select the instance and use the **Inspector** to adjust its position, rotation, and scale.
