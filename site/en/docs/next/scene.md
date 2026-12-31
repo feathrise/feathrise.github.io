@@ -71,6 +71,10 @@ Switching to Editor 3D or disconnecting clears the field descriptions supplied b
 
 ## Compare Render and Collision LOD
 
+To change one setting on several mesh placements of the same type, select them in the scene tree with `Ctrl` or `Shift`. Check the editable, locked, and read-only counts in the **Inspector**. For example, choose **Render LOD → Keep Original** for two chests. Each chest keeps its own coin count, collision settings, and source model. Locked and read-only chests are skipped. Press `Ctrl+Z` once to restore each original setting or `Ctrl+Y` to redo the batch.
+
+**Mixed** means the editable placements have different values. When all of them use **Custom** for the same LOD setting, you can enter a shared value for just one parameter. Leaving a field untouched, pressing `Esc`, or dragging a number back to its starting position preserves the differences.
+
 In **Editor 3D**, select a mesh in object mode and open **Inspector → Render LOD → Preview LOD**. Move the camera to inspect the active level of detail (LOD), triangle edges, and triangle count. Hold the same viewpoint and click **Compare Original** to see how simplification changes the shape. You can set **Render LOD** and **Collision LOD** independently. To keep full collision detail while simplifying the visible mesh, set **Collision LOD** to **Keep Original**.
 
 Set defaults under **Settings → General → Global Mesh LOD**. A placement can inherit them, keep the original mesh, or use custom values. Individual meshes inside an external model can also override height, collision, and both LOD settings. These overrides go into the source GLB, so check which references should change first.

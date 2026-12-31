@@ -15,6 +15,14 @@ These are the default bindings. Point at the area you want to operate and finish
 | Documents | `Ctrl+F`, `Ctrl+H`, `Ctrl+G`, `Ctrl+Shift+F` | Find, replace, go to line, search asset files. |
 | Scene and runtime | `F3`, `F4`, `F12` | Toggle the resource monitor, toggle the scene monitor, run or preview according to the current mode. |
 
+## Preview an Undo or Redo
+
+Hover over **Undo** or **Redo** to see the current document, the next action, and what it affects. For example, if moving a house also leveled its foundation, undoing the move restores both. Canceled drags leave no entry. In a narrow window, both buttons are under **More Actions**.
+
+Open **More Actions → Undo History**. In the in-game editor, click **Undo History** on the top bar. The read-only list follows the active tab and marks the current position and save point. Clicking an entry leaves the document unchanged. Use the buttons or shortcuts to undo or redo edits.
+
+**Save point unknown** means the editor can no longer verify that position. Even after you return to a save point, some scene data may still need saving. Check the save result before closing.
+
 ## Check the Monitor and Save Results
 
 - **Resource monitor** — Press `F3` in the editor. Start with **Overview**, then switch to **Grass**, **Wetland Vegetation**, **Crops**, or **Landscape**. For example, choose **Landscape** (景观物) to inspect trees, shrubs, and rocks. The empty project’s game window does not include this panel by default.
