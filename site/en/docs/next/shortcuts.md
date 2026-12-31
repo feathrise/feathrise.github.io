@@ -19,8 +19,14 @@ These are the default bindings. Point at the area you want to operate and finish
 
 - **Resource monitor** — Press `F3` in the editor. Start with **Overview**, then switch to **Grass**, **Wetland Vegetation**, **Crops**, or **Landscape**. For example, choose **Landscape** (景观物) to inspect trees, shrubs, and rocks. The empty project’s game window does not include this panel by default.
 - **Scene monitor** — Press `F4` for an overview, terrain and surfaces, vegetation, water, or scene and interaction data. Check that data exists and whether the preview is still preparing. For vegetation, isolate an LOD or toggle individual levels. Enable all levels again when done. These switches help diagnose visibility.
-- **Save targets** — The top bar saves the active tab. Placement changes belong to the parent scene. Edits to source nodes or weights also write to the source GLB. Separate documents, presets, and controllers have their own saves. After assigning a preset or controller, save the scene too.
-- **Confirmation** — Check the status bar and task details. Wait for a successful write before opening the file in another tool. If a file changed outside the editor, keep any work you need and check the path and contents before reloading or reapplying changes. When closing a project, choose whether to save or discard pending edits.
+
+## Check which files will be saved
+
+Open **Details → Save files** on the status bar. In a compact layout, look for **Files**. **Copy page** copies only the current page of the list. To keep a text draft, copy the text from the document editor before reloading. The read-only list shows the path and reason for each entry under **Save current** or **Other draft**. For example, if you move a house in a scene and edit its source mesh, saving the scene writes both the placement and the source GLB. A different GLB edited in a separate tab stays unsaved.
+
+Press `Ctrl+S` to save the active tab. **Save All Drafts** in the document editor covers file documents only. Choose **Save and Close** when closing a project or **Save and Quit** when exiting the editor to save changes across the project.
+
+Check the list again after saving. **Written, pending adoption** means the file is on disk and the editor is still loading or checking it. For an **External conflict**, check the path and the external file and preserve the changes you need before retrying. **Skipped** files still need attention. If you keep editing during a save, the list can show both the saved version and your newer draft.
 
 ## Troubleshooting
 
