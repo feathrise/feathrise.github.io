@@ -46,6 +46,8 @@ Select a clip in the content tree of an open GLB tab. Use **Ctrl** to add clips 
 2. **Review a move or rename.** Check the new path, affected files, and match counts. Confirm to update supported scene, preset, and animation controller references together. **Move files only** (仅移动文件) leaves the old paths in place. Check paths in handwritten code and plain text separately.
 3. **Reconnect a missing file.** Click **Check Missing Assets** (缺失检查) on the **Files** toolbar to inspect scene and configuration references. For an entry with **Relink** (重新关联), choose a replacement inside the project asset root. Review the preview, confirm, and run the check again. If a reference needs `#Scene0` or `#Mesh0/Primitive0`, the replacement GLB must contain that resource.
 
+If a GLB or glTF uses separate images or `.bin` files, check those files before moving it. When you choose to update references, the editor recalculates relative paths from the model’s new location. To copy between asset roots, copy a folder containing both the model and its dependencies. Copy the entire project if the model still depends on scenes or controllers from that project.
+
 Resolve unsaved changes in affected scenes and documents first. If the original file, replacement, or references change during review, run the query again before confirming.
 
 ## Edit Text and Replace Across Files

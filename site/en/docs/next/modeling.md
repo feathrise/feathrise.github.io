@@ -223,6 +223,34 @@ Replacing one placement preserves its ID, position, orientation, instance scale,
 
 If the target has unsaved edits, choose **Save and Open** to send the latest saved version to Blender, or **Discard and Open** to start from the existing version on disk. **Cancel** preserves your draft and undo history. While Blender has the file, placements and file tabs sharing that source are read-only in Feathrise. Editing resumes after Blender exits and Feathrise processes the final export.
 
+When you open Blender from Feathrise, saving checks placements, folders, bone collections, humanoid mappings, constraints, and animation events. References follow renamed bones and reordered nodes when Feathrise can identify their targets. Manual GLB imports and exports in Blender lack these checks.
+
+**Editing a main scene in Blender**  Pressing `Ctrl+S` after inspecting a scene or scrubbing the timeline leaves the GLB unchanged. When you rename, move, or reshape a static object, other objects keep their triangles, normals, animation keys, and scene membership. Use Feathrise to add or remove scene objects, change parents, move animated objects, or edit scene animation. If verification fails, keep the `.blend` working copy, undo the conflicting change, and save again in the same session.
+
+**Editing a shared model**  Saving from a file entry updates all instances that reference that file. To change a single instance, open the entire linked placement from the scene tree. Check its controller, collision and preview after it returns, then save the scene. Once the new file is in use, obsolete redo entries for the old model are cleared. Canceling or returning without changes keeps the history.
+
+Objects linked to the same mesh in Blender deform together and remain linked when reopened. You can rename objects or move vertices in a standalone Feathrise model. If a material uses a base color texture, you can still adjust an unconnected roughness input. Use Feathrise to add, remove or reparent protected objects.
+
+**Colors, normals, and face materials**  In a main scene without skins, keep the topology intact to reassign faces to existing material slots or edit positions, UVs, and custom normals together. Painting vertex colors or reassigning a face keeps the original triangulation and normals. Feathrise displays the first vertex color layer. Keep existing UV and color layers in their original order and retain their names.
+
+Built-in meshes keep their creation parameters when you rename a material or change its base color or roughness to an exactly representable value. Use 8-bit sRGB colors and roughness in increments of 0.001. Objects sharing the material change together. An unsupported shader edit, such as a change to Subsurface Weight, stops the entire update. Undo that edit and save again.
+
+**Keep Feathrise running while editing in Blender.** Meshes with Feathrise modifiers show their base geometry. Partitioned skins show the full mesh and its vertex groups. Press `Ctrl+S` to update the objects you edited and their dependencies. You can edit a building’s UVs independently even if a character in the same scene has a modifier.
+
+- **Mesh and UVs** — Move vertices, extrude, subdivide, delete individual faces, edit multiple UV layers, or mark seams. Feathrise tracks the original face corners and keeps modifiers editable. Leave the hidden source attributes in place and keep the original objects.
+- **Skin weights** — Paint weights on existing vertices or on vertices created by subdivision. Normalize weights per vertex before saving. Feathrise preserves small weights and more than four joint influences per vertex. It rebuilds skin partitions when needed.
+- **Bones** — Rename bones, adjust rest poses when the animation can be preserved, reparent bones, add child bones, or delete unreferenced leaf bones. Create a vertex group with the new bone’s name to paint weights and save both changes together. Resolve any weights, animation channels, constraints, or mappings that refer to a bone before deleting it.
+
+If an edit loses its source information or breaks a reference, Feathrise holds back the entire save. Examples include remeshing that loses the original face corners and deleting a bone that still influences vertices. Feathrise applies edits to the original skinned character even when each vertex has four or fewer joint influences. Use Feathrise to add or remove character objects, rebuild materials, or edit animation curves. The same applies to files with modifiers or skin partitions.
+
+Moving, rotating, or scaling a built-in object preserves its creation parameters. After you change its shape, continue editing vertices, edges, and faces in Feathrise. The GLB retains the original parameters as a record of how the object was created. They no longer drive the edited shape.
+
+**If a save is interrupted**
+
+- If Blender could not save the `.blend` file, keep the window open. Check free space, file locks and write permissions, then press `Ctrl+S` again.
+- If Blender saved the working copy but could not replace the GLB, the last successful GLB is still available. Undo the conflicting change in the same window and retry. If a shading change invalidates an ordinary standalone model's material graph, save the `.blend` under a new name with no matching GLB.
+- If the file was replaced or confirmation is pending, check the model Feathrise reopens first. After an unexpected exit, keep the working folder and check the source path in `中断恢复.txt`. Avoid copying a temporary GLB over the original. If the session ended, reopen the source from Feathrise and use the working copy as a reference to redo any missing edits.
+
 Opening the model again uses the version Feathrise currently references. To keep Blender modifiers or geometry nodes, save a separate `.blend` file before the temporary working copy is cleaned up.
 
 If Feathrise cannot find Blender, choose `blender.exe` under **Settings → General → Blender Executable**. Blender rigging uses the same path. Click **Auto-detect** to clear the manual path and display the executable found. Setting `BEVY_LEARN5_BLENDER_PATH` before launch overrides this preference.

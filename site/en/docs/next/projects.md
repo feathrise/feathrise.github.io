@@ -15,7 +15,7 @@ Building on Windows requires Rust, Cargo, the MSVC build tools, and the Windows 
 You can do this exercise in an empty project. Check the result after each step.
 
 1. [Create a first scene](#run-your-first-scene). In object mode, select the cube and reduce its Y scale in **Inspector → Transform** to make a platform. Save and run. Verify that the project opens this scene.
-2. [Animate the platform with two keys](./timeline.md#animate-scene-objects). Choose **Once** and keep **Manual Playback** enabled. Play the clip on the timeline to check that the lift rises from ground level and stops at the top.
+2. [Animate the platform with two keys](./timeline.md#animate-scene-objects). Choose **Once** and keep **Manual Play** enabled. Play the clip on the timeline to check that the lift rises from ground level and stops at the top.
 3. [Draw an animation trigger](./interaction.md#draw-an-animation-trigger), save the scene, and run the project. Move the free camera into the region from outside. Stay inside until the lift reaches the top. Leave the region and check that the lift returns to its starting position.
 4. For a short film, save the scene, [record shots and schedule the scene clip](./cinematics.md#set-up-shots-actions-and-dialogue), preview, and [export an MP4](./export.md#export-a-video). To let others operate the lift, [export a playable project](./export.md#export-a-project).
 
@@ -34,6 +34,10 @@ Under **Settings → General → Wheel Scroll Step**, enter a value from 0.2 to 
 Feathrise saves click behavior in the project's `.feathrise/launch.json`. The wheel setting is a personal preference shared by all projects and the start page.
 
 To locate a scene on disk, look up its ID in `scenes/catalog.scene_catalog.json` under the asset root. Follow the entry's `folder` path relative to that root and open `scene.scene_manifest.json`. New scene folders take their names from the scene name you enter. **Use Current Scene as Startup Scene** writes the selection to `startup.scene.json` at the project root. Opening another tab leaves that setting intact. Preview and export use scene IDs to identify the scene to load.
+
+When you rename a scene that uses `scene.glb`, Feathrise updates the scene catalog, the manifest, and the default scene name inside the GLB together. The folder path and scene ID stay the same. Save any pending mesh edits in the main scene before renaming it. Editing only the notes leaves the GLB untouched.
+
+When you open a scene, the default scene name in `scene.glb` takes priority. If the catalog and manifest still share the same older name, review the notice and save the scene to update both. If those two names disagree or the files change after opening, Feathrise stops the save. Check the project file versions and reopen the scene.
 
 ## Project Details and Workspace Settings
 

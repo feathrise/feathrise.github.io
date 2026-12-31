@@ -29,6 +29,8 @@ Choose a global preset under **Sculpt → Surface** and click **New Layer** (新
 
 **Grow grass from a ground layer.** Right-click a surface layer in the tree, choose **Fill Vegetation Layer** (填充植被层), and select a preset. The new layer starts with the surface weights as density, so the edges thin out naturally. You can then edit the two layers independently.
 
+**Materials for mesh vegetation**  Under **Model Parts**, newly imported parts follow the material assigned to their source GLB primitive. To pin a material, select it and click **Use Selected**. To follow the source again, clear the material sub-asset path and save. Existing paths stay pinned even when they match the current source. If a path breaks, choose another material or clear the field. Transparency and double-sided settings remain independent.
+
 **Change species and keep the painted area.** In the selected layer's properties, click **Change Preset**, pick a replacement, and click **Apply Change**. To change multiple layers, open **View Usage** (查看使用位置) in the global library, check editable layers in the current scene, and click **Batch Change Preset** (批量更换预设). Entries in other scenes let you jump to those layers.
 
 ## Paint Still Water, Rivers, and Waterfalls

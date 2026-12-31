@@ -12,6 +12,8 @@
 | Embed in executable (嵌入程序) | The executable contains the assets. There is no separate asset folder. Requires the SDK's `embedded_assets` feature. |
 | Incremental PAK (PAK 增量资产包) | The first export creates a base pack. For the same output location, project name, and version, a valid previous PAK build lets the exporter write only new or modified files into a patch pack. It copies forward the older packs still in use. Requires the SDK's `asset_pak` feature. |
 
+All three modes check models used by published scenes and the selected startup scene. If export reports a missing model, image or `.bin` file, check the path in the message. Keep linked files under the same registered asset root as the model and use relative paths. Save the corrected references and export again.
+
 **Distribute the entire directory from the current build.** PAK patches depend on the index and base pack in that directory. PAK files are uncompressed and unencrypted. At startup, games with embedded or PAK assets validate and unpack the assets. The system temporary directory must be writable and have enough free space. Canceling or failing a check preserves earlier valid builds.
 
 The project needs a version 2 descriptor and a `saved-world v1` entry point. A standard Windows MSVC export statically links the C runtime and checks both regular and delay-loaded imports of the executable and bundled DLLs. Target machines need a compatible graphics driver and can run the build without installing the Visual C++ Redistributable. DLSS or FSR frame generation still requires its respective native runtime components when enabled.
