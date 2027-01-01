@@ -30,7 +30,12 @@ patch_path = "../feathrise_patches"
 
 移动后的程序在窗口创建前校验并释放资源到 `%LOCALAPPDATA%/Feathrise/resources/<摘要>/`。资源缓存不含 SDK 来源配置或用户工程。`FEATHRISE_EDITOR_ROOT` 可显式指定外置资源根，仍需通过完整校验。
 
-编辑器自身编译使用自身的 `target/`。从编辑器打开、启动或预览工程时，工程构建默认使用该工程根目录的 `target/`，热更新与导出沿用同一个目录。不同工程各自保存编译产物。需要自选缓存时，显式 `--target-dir` 优先于 `CARGO_TARGET_DIR`，覆盖在启动时固定为绝对路径。已有缓存原位保留，工程保存、租约和事务文件仍留在工程内。
+编辑器自身编译使用自身的 `target/`。从编辑器打开、启动或预览工程时，工程构建默认使用该工程根目录的 `target/`，热更新与导出沿用同一个目录。不同工程各自保存编译产物。需要自选缓存时，显式 `--target-dir` 优先于 `CARGO_TARGET_DIR`，覆盖在启动时固定为绝对路径。已有缓存原位保留。
+
+Windows 上，[异常退出后的恢复](./projects.md#游戏或编辑器意外退出后)使用以下位置。排查期间请保留原路径和自定义文件名。
+
+- `%LOCALAPPDATA%/Feathrise/DraftRecovery/` 存放未保存的草稿副本，按工程 ID、工程目录和资产根分别存放。副本不参与运行或导出。
+- `%LOCALAPPDATA%/Feathrise/SceneSave/` 存放本机的联合保存凭据。它与工程资产根下的 `.feathrise-save/manifest.jsonl` 配合使用。只复制工程目录无法带走本机凭据。
 
 从源码执行 `cargo run` 时，个人设置位于启动时当前工作目录的 `.feathrise/`。在各自的工作树目录启动即可分别保存。打包版使用当前用户主目录的 `.feathrise/`，Windows 上对应 `%USERPROFILE%\.feathrise\`。
 

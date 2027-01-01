@@ -31,7 +31,12 @@ The editor embeds tool icons and the linker proxy source at build time. Source b
 
 When you move the executable, it validates and extracts resources to `%LOCALAPPDATA%/Feathrise/resources/<digest>/` before opening a window. The resource cache excludes SDK source configuration and user projects. Set `FEATHRISE_EDITOR_ROOT` to specify an external resource root. The same validation applies.
 
-The editor builds in its own `target/` directory. When the editor opens, runs, or previews a project, builds default to `target/` under that project's root. Hot reload and export reuse that directory. Projects have separate build outputs. To override the cache, an explicit `--target-dir` takes priority over `CARGO_TARGET_DIR`. Feathrise resolves the override to an absolute path at startup. Existing caches stay in place. Saves, leases, and transaction files stay in the project.
+The editor builds in its own `target/` directory. When the editor opens, runs, or previews a project, builds default to `target/` under that project's root. Hot reload and export reuse that directory. Projects have separate build outputs. To override the cache, an explicit `--target-dir` takes priority over `CARGO_TARGET_DIR`. Feathrise resolves the override to an absolute path at startup. Existing caches stay in place.
+
+On Windows, [recovery after an unexpected exit](./projects.md#if-the-game-or-editor-quits-unexpectedly) uses the following locations. Keep the original paths and any custom filenames while troubleshooting.
+
+- `%LOCALAPPDATA%/Feathrise/DraftRecovery/` holds copies of unsaved drafts, grouped by project ID, project folder and asset root. Run and Export ignore these copies.
+- `%LOCALAPPDATA%/Feathrise/SceneSave/` holds local records for scene saves. Feathrise checks these against `.feathrise-save/manifest.jsonl` under the project's asset root. Copying the project folder alone leaves the local records behind.
 
 When you run `cargo run` from source, personal settings live in `.feathrise/` under the working directory at launch. Launch from each worktree's own directory to keep its settings separate. Packaged builds use `.feathrise/` in the current user's home directory, which is `%USERPROFILE%\.feathrise\` on Windows.
 

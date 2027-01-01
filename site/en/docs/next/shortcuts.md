@@ -36,6 +36,8 @@ Press `Ctrl+S` to save the active tab. **Save All Drafts** in the document edito
 
 Check the list again after saving. **Written, pending adoption** means the file is on disk and the editor is still loading or checking it. For an **External conflict**, check the path and the external file and preserve the changes you need before retrying. **Skipped** files still need attention. If you keep editing during a save, the list can show both the saved version and your newer draft.
 
+If the editor quits during a save, [check the interrupted scene save](./projects.md#if-a-scene-save-is-interrupted) first, then follow the prompt to [restore unsaved drafts](./projects.md#if-the-game-or-editor-quits-unexpectedly).
+
 ## Troubleshooting
 
 | Symptom | First checks |

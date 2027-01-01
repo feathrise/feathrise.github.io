@@ -73,9 +73,25 @@ To cancel a **Project 3D** startup build, click **Stop** or switch back to **Edi
 
 If only the standalone game launched from **Editor 3D** quits, keep the editor open. Check the scene, standalone GLB, and text tabs for your unsaved changes. Before saving what you want to keep, check whether anyone else has changed the files on disk.
 
-If the editor also quit, check the files on disk when you reopen the project. Don't rely on reopening the project to recover unsaved changes. Preserve any newer content written by an external tool.
+**If the editor also quit, reopen the original project on the same computer under the same user account.** If you were saving a scene, first see [If a scene save is interrupted](#if-a-scene-save-is-interrupted).
 
-If a scene save was interrupted, copy the project directory first. Check the scene manifest, `scene.glb`, and each source GLB you edited. One file may have been updated while others still contain older data. Keep any temporary files and backups alongside them until you can verify their origin and contents.
+1. In **Unsaved changes from your last session**, check the scene IDs, file paths and ages of the copies. For a scene with a custom name, look up its ID in the [scene catalog](#manage-projects-and-files).
+2. Choose **Restore**, then open each original scene, standalone GLB or text file from **Scenes** or **Files**. Feathrise reads each draft in the background once its document opens. Wait for the **Draft restored** message before editing. If an external tool changed a file, **[Skipped]** means Feathrise kept both the newer file and the recovery copy. It also skips older copies and leaves any edits you already made in the current session intact.
+3. **Check the contents, then press `Ctrl+S` to save the active tab.** Undo and redo history starts fresh. [Check which files were saved](./shortcuts.md#check-which-files-will-be-saved) for each tab.
+
+To inspect the saved versions first, choose **Later** to keep the copies. **Discard… → Discard copies permanently deletes every listed copy, including skipped ones.** Saved files stay unchanged. When you confirm a normal project close, Feathrise clears copies created or restored in this session. Save the changes you want to keep before closing.
+
+After you pause editing for about two seconds, Feathrise tries to write a copy to a [local recovery folder](./config.md#resources-and-writable-directories) in the background. If you keep editing, it tries about every 30 seconds. Large projects and busy background tasks can delay this. Only completed copies are available. Your last few edits may be missing.
+
+Recovery covers scene placements, object folders, Render LOD, scene environment and confirmed edits to standalone GLB and text documents. Unapplied input and poses without keyframes are excluded. Save manually when editing terrain, water, vegetation, portals, scene animation or source models from a scene, or when making changes across files. Only an earlier copy may be available if Feathrise could not capture an edit in full.
+
+### If a scene save is interrupted
+
+Open the original project in the editor first. Before loading a scene, Feathrise checks the files replaced together in a single scene save. If the batch was still unconfirmed, it restores the previous versions and removes files added by that batch. If the batch was confirmed, it keeps the new versions and cleans up temporary files. When Feathrise confirms that the interrupted save has been reconciled, choose **Continue** or review any drafts listed with the message.
+
+This protection covers only the files replaced in that batch. Terrain heights saved separately, asset deletions you confirmed separately and individual saves in other tabs are handled independently. **Save All Drafts** also processes documents separately.
+
+If files changed externally, records are missing or versions cannot be verified, the editor stops opening the project. **Keep the original project, temporary files and backups alongside the affected files, and the [local records](./config.md#resources-and-writable-directories).** Note the paths in the error before investigating. Avoid replacing originals with temporary files. Run and Export can check for pending saves. Only the editor can complete recovery.
 
 ## Build Options and Logs
 
