@@ -101,4 +101,10 @@ In **Scenes**, right-click a scene and choose **Duplicate as New Scene…**. Ent
 
 The copy has its own scene ID and scene-specific data, including an independent copy of the animations in `scene.glb`. Shared assets such as external models, textures, and motion clips remain shared. To use the copy in a parent scene, open the parent, select the copy in **Scenes**, and click **Add as Subscene** in the **Inspector**.
 
+## Keep data from other tools
+
+Scene catalogs and manifests can include a UTF-8 byte order mark. When you save or duplicate a scene, unedited extension fields stay with the corresponding scene or object. Duplicate keys, unsupported versions, or extensions that cannot be matched safely block the write. Keep the original and check the reported file with the tool that created it before reopening the scene.
+
+Opening a compatible older scene leaves its files unchanged. Review the scene and save it explicitly to write the upgrade. For an incompatible legacy map file, ask the project maintainer to convert and inspect a copy in a separate directory first.
+
 [↑ Contents](./index.md#feathrise-editor-user-guide)
