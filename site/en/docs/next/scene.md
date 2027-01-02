@@ -42,7 +42,9 @@ To set dimensions before placement, choose a cube or plane under **Mesh**. Enter
 
 Use folders in **Scenes** to organize scenes. Before deleting a scene, resolve drafts and close its tab. Remove incoming subscene or portal references first. Check the name and ID in the confirmation dialog. **Move to Trash** keeps the private directory under `scenes/.trash/` in the asset root. **Delete Permanently** removes the scene's private files.
 
-After confirmation, check the removal method and scene ID in the status bar. Files stay in place until the scene releases its resources. If the scene is in use or its documents changed, check and close the target tab before confirming again. The latest result in Details may refer to an earlier operation. Check its scene ID.
+After confirmation, check the removal method and scene name in the status bar. While **Releasing scene resources** appears, the files stay in place. There is no need to click again. The same method and target stay visible during processing. Open **Details** to check the scene ID. The latest result may belong to an earlier operation.
+
+Reopening the target or editing or saving the current scene while waiting cancels the deletion. Resolve any changes and close the target tab before confirming again. After deletion, the background refresh leaves the result visible. Check that the original scene tab is active before you continue editing.
 
 Before deleting a placement, check its transform tracks on the timeline. If saving reports a link from an animation, a skeleton, or another scene, undo the deletion or resolve those links before saving. Deleting a placement also removes its own material keys. Temporarily detached objects stay in the file.
 

@@ -154,7 +154,7 @@ In the 3D viewport, open **UV & Materials** and select faces. Switch to the **In
 
 - **Solid color.** Choose a swatch or open **Custom color** and enter integer RGB values from 0 to 255. Click **New & Assign**. To reuse a material, select it and click **Assign to Faces**.
 - **Image.** [Unwrap the selected faces](#edit-uv-islands-and-seams), click **Image Material**, and pick a PNG or JPEG from the project. Feathrise embeds the image in the GLB as a base color texture.
-- **Cleanup.** In **Scene Tree** or **GLB Tree**, right-click the **Material** group under the target file and choose **Clean Up Unused Materials**. This removes unreferenced materials from that GLB and retains textures and images. You can undo the cleanup. For an external source file, all instances share the result.
+- **Cleanup.** In **Scene Tree** or **GLB Tree**, right-click the **Material** group under the target file and choose **Clean Up Unused Materials**. This removes unreferenced materials from that GLB and keeps textures, images, and the object folder hierarchy. You can undo the cleanup. For an external source file, all instances share the result. If the editor cannot tell whether an extension references a material, it stops cleanup and leaves the data intact.
 
 ### Replace a Material Slot
 
